@@ -1,0 +1,27 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/130b8vsqk45rj.js"
+3:I[36256,["$2"],"JoinProvider"]
+4:I[33204,["$2"],"Shell"]
+5:I[39756,["$2"],"default"]
+6:I[37457,["$2"],"default"]
+7:I[22016,["$2"],""]
+d:I[97367,["$2"],"OutletBoundary"]
+e:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$2"],"$10"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+16:I[68027,["$2"],"default",1]
+:HL["/_next/static/chunks/2icmnye0kflyo.css","style"]
+9:X
+b:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lc",null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":false,"v":null}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"write-what-you-ran","s":[]},"h":66048,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qb"}]]
+8:[["children",{"s":"notes","h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","notes","write-what-you-ran",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2icmnye0kflyo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/130b8vsqk45rj.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#content","children":"跳到正文"}],["$","$L3",null,{"children":["$","$L4",null,{"children":[["$","main",null,{"id":"content","className":"mx-auto w-full max-w-[820px] px-5 pb-16 pt-16 md:px-8 md:pt-14","children":["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","article",null,{"className":"page","children":[["$","h1",null,{"children":"这里还没写。"}],["$","p",null,{"children":["$","$L7",null,{"href":"/","children":"回首页"}]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"className":"mx-auto w-full max-w-[820px] px-5 pb-12 text-sm leading-relaxed text-[#71717a] md:px-8","children":"本站所有关于科技、经济、理财与 Web3 的内容均为主理人个人学习笔记与信息整理，不构成任何投资或买卖建议。"}]]}]}]]}]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L11",null,{"children":"$L12"}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":"$L15"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$16",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2icmnye0kflyo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"EkGB4DJdbqGPu9dzSdOrg"}
+17:I[36256,["$2"],"JoinCard"]
+9:C
+c:["$","article",null,{"className":"mx-auto max-w-2xl text-[16px] leading-[1.75]","children":[["$","p",null,{"className":"text-sm","children":[["$","$L7",null,{"href":"/notes","children":"笔记"}],["$","span",null,{"className":"text-[#71717a]","children":[" · ","实操教程"," · ","AI"]}]]}],["$","h1",null,{"className":"mt-3 text-2xl font-semibold tracking-tight md:text-3xl","children":"只写自己跑通过的那一步"}],["$","div",null,{"className":"mt-6 grid gap-4","children":[["$","p","这是一条结构示例，用来看笔记长文怎么排。换成真实复盘时，把这段删掉。",{"children":"这是一条结构示例，用来看笔记长文怎么排。换成真实复盘时，把这段删掉。"}],["$","p","先写你实际用的工具名，再写你用它做成了什么，最后写哪一步会翻车。",{"children":"先写你实际用的工具名，再写你用它做成了什么，最后写哪一步会翻车。"}],["$","p","不搬运别人的教程目录。读的人要能照着做，也能知道哪里不该做。",{"children":"不搬运别人的教程目录。读的人要能照着做，也能知道哪里不该做。"}]]}],["$","$L17",null,{}]]}]
+12:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+18:I[27201,["$2"],"IconMark"]
+f:null
+15:[["$","title","0",{"children":"只写自己跑通过的那一步 · LSwithyou 进阶群成员站"}],["$","meta","1",{"name":"description","content":"方法、工具、踩过的雷，各写一句。没亲手做过的不写。"}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","link","3",{"rel":"icon","href":"/icon.svg?icon.2hs4sp6b6up-m.svg","sizes":"any","type":"image/svg+xml"}],["$","$L18","4",{}]]

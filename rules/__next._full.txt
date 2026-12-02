@@ -1,24 +1,25 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/08mika-44sn50.js"
-3:"/_next/static/chunks/21gde7xtxfpvc.js"
-4:I[22016,["$2","$3"],""]
+2:"/_next/static/chunks/130b8vsqk45rj.js"
+3:I[36256,["$2"],"JoinProvider"]
+4:I[33204,["$2"],"Shell"]
 5:I[39756,["$2"],"default"]
 6:I[37457,["$2"],"default"]
-a:I[36256,["$2","$3"],"CopyButton"]
-b:I[97367,["$2"],"OutletBoundary"]
-c:"$Sreact.suspense"
-e:"ViewportBoundary"
-f:I[97367,["$2"],"$e"]
-11:"MetadataBoundary"
-12:I[97367,["$2"],"$11"]
-14:I[68027,["$2"],"default",1]
-:HL["/_next/static/chunks/1tjhlg9atv8no.css","style"]
-8:X
-9:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"page","children":[["$","p",null,{"className":"back","children":["$","$L4",null,{"href":"/","children":"回首页"}]}],["$","h1",null,{"children":"公约"}],["$","ol",null,{"children":[["$","li","友善、真诚、不拉踩、不人身攻击。",{"children":"友善、真诚、不拉踩、不人身攻击。"}],["$","li","禁止硬广、敏感词和未经核实的外部链接。",{"children":"禁止硬广、敏感词和未经核实的外部链接。"}],["$","li","涉及 Web3、理财等内容的讨论均不构成任何投资建议。大学生请务必守好本金，独立思考、自行辨别。",{"children":"涉及 Web3、理财等内容的讨论均不构成任何投资建议。大学生请务必守好本金，独立思考、自行辨别。"}]]}],["$","p",null,{"children":"违反公约，第一次警告，第二次清退。"}],["$","h2",null,{"children":"入群之后"}],["$","ol",null,{"children":[["$","li",null,{"children":"群昵称改成「昵称 + 城市 + 年级」。例如：爽爽 上海 大一。"}],["$","li",null,{"children":"发一段自我介绍：我是谁，我能提供的 3 件小事，我需要什么。"}]]}],["$","$La",null,{"className":"btn","text":"i 我是谁：昵称 + 城市 + 年级/专业\n\nii 我能提供：\n1. \n2. \n3. \n\niii 我需要什么：现阶段最大的困惑、想尝试的方向，或想找什么样的搭子","children":"复制自我介绍"}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/21gde7xtxfpvc.js","async":true,"nonce":"$undefined"}]],["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":false,"v":null}}]]
-7:[["children",{"s":"rules","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Q9"}]]
-0:{"P":null,"c":["","rules",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1tjhlg9atv8no.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/08mika-44sn50.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#content","children":"跳到正文"}],["$","header",null,{"className":"topbar","children":["$","div",null,{"className":"topbar-inner","children":["$","$L4",null,{"className":"logo","href":"/","children":"LSwithyou"}]}]}],["$","main",null,{"id":"content","children":["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","article",null,{"className":"page","children":[["$","h1",null,{"children":"这里还没写。"}],["$","p",null,{"children":["$","$L4",null,{"href":"/","children":"回首页"}]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"className":"site-foot","children":["$","p",null,{"children":"站上关于科技、经济、理财与 Web3 的内容，都是梁爽的个人学习笔记和信息整理，不构成任何投资或买卖建议。"}]}]]}]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":"$L10"}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":"$L13"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$14",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1tjhlg9atv8no.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"WY_h63pkVkELTluPX8cr6"}
-8:C
-10:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-15:I[27201,["$2"],"IconMark"]
-d:null
-13:[["$","title","0",{"children":"公约 · LSwithyou 进阶群成员站"}],["$","meta","1",{"name":"description","content":"LSwithyou Club。梁爽的进阶群。每周一次语音总结，每天一份短日报。加微信进群，网站不收款、不登录。"}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","link","3",{"rel":"icon","href":"/icon.svg?icon.2hs4sp6b6up-m.svg","sizes":"any","type":"image/svg+xml"}],["$","$L15","4",{}]]
+7:I[22016,["$2"],""]
+b:I[36256,["$2"],"CopyButton"]
+c:I[97367,["$2"],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+12:"MetadataBoundary"
+13:I[97367,["$2"],"$12"]
+15:I[68027,["$2"],"default",1]
+:HL["/_next/static/chunks/2icmnye0kflyo.css","style"]
+9:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"page","children":[["$","p",null,{"className":"back","children":["$","$L7",null,{"href":"/","children":"回首页"}]}],["$","h1",null,{"children":"公约"}],["$","ol",null,{"children":[["$","li","友善、真诚、不拉踩、不人身攻击。",{"children":"友善、真诚、不拉踩、不人身攻击。"}],["$","li","禁止硬广、敏感词和未经核实的外部链接。",{"children":"禁止硬广、敏感词和未经核实的外部链接。"}],["$","li","涉及 Web3、理财等内容的讨论均不构成任何投资建议。大学生请务必守好本金，独立思考、自行辨别。",{"children":"涉及 Web3、理财等内容的讨论均不构成任何投资建议。大学生请务必守好本金，独立思考、自行辨别。"}]]}],["$","p",null,{"children":"违反公约，第一次警告，第二次清退。"}],["$","h2",null,{"children":"入群之后"}],["$","ol",null,{"children":[["$","li",null,{"children":"群昵称改成「昵称 + 城市 + 年级」。例如：爽爽 上海 大一。"}],["$","li",null,{"children":"发一段自我介绍：我是谁，我能提供的 3 件小事，我需要什么。"}]]}],["$","$Lb",null,{"className":"btn","text":"i 我是谁：昵称 + 城市 + 年级/专业\n\nii 我能提供：\n1. \n2. \n3. \n\niii 我需要什么：现阶段最大的困惑、想尝试的方向，或想找什么样的搭子","children":"复制自我介绍"}]]}],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+8:[["children",{"s":"rules","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","rules",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2icmnye0kflyo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/130b8vsqk45rj.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#content","children":"跳到正文"}],["$","$L3",null,{"children":["$","$L4",null,{"children":[["$","main",null,{"id":"content","className":"mx-auto w-full max-w-[820px] px-5 pb-16 pt-16 md:px-8 md:pt-14","children":["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","article",null,{"className":"page","children":[["$","h1",null,{"children":"这里还没写。"}],["$","p",null,{"children":["$","$L7",null,{"href":"/","children":"回首页"}]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"className":"mx-auto w-full max-w-[820px] px-5 pb-12 text-sm leading-relaxed text-[#71717a] md:px-8","children":"本站所有关于科技、经济、理财与 Web3 的内容均为主理人个人学习笔记与信息整理，不构成任何投资或买卖建议。"}]]}]}]]}]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2icmnye0kflyo.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"EkGB4DJdbqGPu9dzSdOrg"}
+9:C
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+16:I[27201,["$2"],"IconMark"]
+e:null
+14:[["$","title","0",{"children":"公约 · LSwithyou 进阶群成员站"}],["$","meta","1",{"name":"description","content":"LSwithyou 进阶群。笔记、花名册、日报和语音纪要。加微信进群，网站不收款、不登录。"}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","link","3",{"rel":"icon","href":"/icon.svg?icon.2hs4sp6b6up-m.svg","sizes":"any","type":"image/svg+xml"}],["$","$L16","4",{}]]
