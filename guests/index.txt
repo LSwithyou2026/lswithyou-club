@@ -1,24 +1,25 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/0u5guau26mcam.js"
-3:I[4081,["$2"],"Intro"]
-4:I[56850,["$2"],"Nav"]
-5:I[39756,["$2"],"default"]
-6:I[37457,["$2"],"default"]
-7:I[22016,["$2"],""]
-b:I[97367,["$2"],"OutletBoundary"]
-c:"$Sreact.suspense"
-e:"ViewportBoundary"
-f:I[97367,["$2"],"$e"]
-11:"MetadataBoundary"
-12:I[97367,["$2"],"$11"]
-14:I[68027,["$2"],"default",1]
-:HL["/_next/static/chunks/0_r_mh8hsyz9y.css","style"]
-9:X
-a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"wrap","children":[["$","h1",null,{"children":"请来的人，和一起做成的事"}],["$","h2",null,{"children":"嘉宾分享"}],["$","p",null,{"children":"不定期邀请前辈、厉害的同龄人和垂直领域的朋友来分享，并做问答。"}],["$","p",null,{"className":"empty","children":"还没有公开的分享。"}],["$","h2",null,{"children":"短期项目共创"}],["$","p",null,{"children":"一起做一个短期项目。结束时会在这里展示。"}],["$","p",null,{"className":"empty","children":"还没有公开的共创。"}],["$","h2",null,{"children":"线下"}],["$","p",null,{"children":"每季度尽量安排一次线下聚会。不保证每次都能成行。这一页不写具体场次。"}]]}],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":false,"v":null}}]]
-8:[["children",{"s":"guests","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qa"}]]
-0:{"P":null,"c":["","guests",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0_r_mh8hsyz9y.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0u5guau26mcam.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{if(sessionStorage.getItem(\"lswithyou-intro-seen\")===\"1\")document.documentElement.classList.add(\"intro-seen\")}catch(e){}})()"}}],["$","a",null,{"className":"skip","href":"#content","children":"跳到正文"}],["$","$L3",null,{}],["$","header",null,{"className":"keyword-wrap","children":["$","$L4",null,{}]}],["$","main",null,{"id":"content","children":["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","article",null,{"className":"wrap","children":[["$","h1",null,{"children":"这里还没写到"}],["$","p",null,{"className":"lead","children":"回首页，从手册里有的栏目进去。"}],["$","$L7",null,{"className":"door","href":"/","children":"回首页"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":"$L10"}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":"$L13"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$14",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0_r_mh8hsyz9y.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"cb3P1RgR6o5EvFvVnAJf3"}
-9:C
-10:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-15:I[27201,["$2"],"IconMark"]
-d:null
-13:[["$","title","0",{"children":"嘉宾与共创 · LSwithyou 进阶群成员站"}],["$","meta","1",{"name":"description","content":"LSwithyou 进阶群不定期的嘉宾分享、短期共创，和尽量每季度一次的线下。列表尚未放入场次。"}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","link","3",{"rel":"icon","href":"/icon.svg?icon.2hs4sp6b6up-m.svg","sizes":"any","type":"image/svg+xml"}],["$","$L15","4",{}]]
+2:"/_next/static/chunks/3482g7lium_5m.js"
+3:I[36256,["$2"],"JoinProvider"]
+4:I[22016,["$2"],""]
+5:I[36256,["$2"],"JoinButton"]
+6:I[39756,["$2"],"default"]
+7:I[37457,["$2"],"default"]
+8:I[36256,["$2"],"MobileJoinBar"]
+c:I[97367,["$2"],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+12:"MetadataBoundary"
+13:I[97367,["$2"],"$12"]
+15:I[68027,["$2"],"default",1]
+:HL["/_next/static/chunks/31q7sq0ihii6z.css","style"]
+a:X
+b:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"page-intro","children":[["$","p",null,{"className":"eyebrow","children":"不定期"}],["$","h1",null,{"children":"请来的人，和一起做成的事。"}],["$","p",null,{"children":"不定期邀请前辈、厉害的同龄人和垂直领域的朋友来分享。短期项目共创，做完再记在这里。线下每季度尽量安排一次，不保证每次都能成行。"}],["$","p",null,{"className":"empty","children":"还没有公开的场次。不编造嘉宾名单。"}],["$","p",null,{"children":"推荐同频朋友加入，准备专属答谢红包。金额不写在网站上。"}],["$","$L5",null,{"className":"btn btn-solid","children":"加入进阶群"}]]}],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+9:[["children",{"s":"guests","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$a"},"c":"$Qb"}]]
+0:{"P":null,"c":["","guests",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/31q7sq0ihii6z.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3482g7lium_5m.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","data-scroll-behavior":"smooth","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#content","children":"跳到正文"}],["$","$L3",null,{"children":[["$","header",null,{"className":"topbar","children":["$","div",null,{"className":"topbar-inner","children":[["$","$L4",null,{"className":"logo","href":"/","children":[["$","span",null,{"className":"logo-mark","aria-hidden":"true","children":"LS"}],"LSwithyou Club"]}],["$","nav",null,{"className":"topnav","aria-label":"成员站","children":[["$","$L4","/#journal",{"href":"/#journal","children":"日报与纪要"}],["$","$L4","/#library",{"href":"/#library","children":"实用资料库"}],["$","$L4","/#roster",{"href":"/#roster","children":"同频花名册"}],["$","$L4","/#rules",{"href":"/#rules","children":"社群公约"}]]}],["$","$L5",null,{"className":"btn btn-solid btn-nav hidden md:inline-flex","children":"加入进阶群"}]]}]}],["$","main",null,{"id":"content","className":"mx-auto w-full max-w-5xl","children":["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","article",null,{"className":"page-intro","children":[["$","h1",null,{"children":"这篇还没写。"}],["$","p",null,{"className":"lede","children":"回首页，从日报、资料库或花名册进去。"}],["$","$L4",null,{"className":"btn btn-solid","href":"/","children":"回首页"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"className":"site-foot pb-24 md:pb-8","children":[["$","div",null,{"className":"foot-links","children":[["$","$L4",null,{"href":"/#journal","children":"日报与纪要"}],["$","$L4",null,{"href":"/notes","children":"实用资料库"}],["$","$L4",null,{"href":"/directory","children":"同频花名册"}],["$","$L4",null,{"href":"/rules","children":"社群公约"}],["$","$L4",null,{"href":"/handbook","children":"手册"}],["$","a",null,{"href":"https://x.com/LiangShuang2026","rel":"noopener noreferrer","children":["X ","@LiangShuang2026"]}],["$","a",null,{"href":"https://liangshuang.me/","rel":"noopener noreferrer","children":"个人主页"}]]}],["$","p",null,{"children":"站上关于科技、经济、理财与 Web3 的内容，都是梁爽的个人学习笔记和信息整理，不构成任何投资或买卖建议。大学生请守好本金，独立思考、自行辨别。"}]]}],["$","$L8",null,{}]]}]]}]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/31q7sq0ihii6z.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"cZFNdbW-W3HFzQEKKDEZ8"}
+a:C
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+16:I[27201,["$2"],"IconMark"]
+e:null
+14:[["$","title","0",{"children":"嘉宾与共创 · LSwithyou 进阶群成员站"}],["$","meta","1",{"name":"description","content":"LSwithyou 进阶群不定期的嘉宾分享、短期共创，和尽量每季度一次的线下。"}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","link","3",{"rel":"icon","href":"/icon.svg?icon.2hs4sp6b6up-m.svg","sizes":"any","type":"image/svg+xml"}],["$","$L16","4",{}]]
