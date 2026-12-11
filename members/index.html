@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>活人花名册 · LSwithyou 进阶群</title>
+  <meta name="description" content="LSwithyou 进阶群脱敏成员花名册：按入群序号展示能提供、在寻找与踩过最值的一脚坑，含三条群公约与破冰模板。" />
+  <meta property="og:title" content="活人花名册 · LSwithyou 进阶群" />
+  <meta property="og:description" content="按入群序号脱敏收录，看真实经历与踩坑感悟，找同频搞事的搭子。" />
+  <link rel="canonical" href="https://club.liangshuang.me/members/" />
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="hero-eyebrow" style="justify-content:flex-start;margin:0 0 12px;">
+          <span>脱敏活人样本</span>
+        </div>
+        <h1 class="page-title">活人花名册</h1>
+        <p class="page-lead">
+          按入群序号脱敏收录，不写真实姓名与私人微信号。相比干巴巴的头衔，我们更看重每人卡片里那句「踩过最值的一脚坑」。
+        </p>
+
+        <article class="host-feature-card" id="hostCard"></article>
+
+        <div class="filter-bar">
+          <select class="input-control" id="cityFilter" aria-label="按城市筛选">
+            <option value="全部">城市：全部</option>
+          </select>
+          <select class="input-control" id="stageFilter" aria-label="按阶段筛选">
+            <option value="全部">阶段：全部</option>
+          </select>
+          <input class="input-control" id="searchInput" type="search" placeholder="搜索技能、需求或关键词（如：黑客松、出海、商业）" />
+        </div>
+
+        <section class="member-grid" id="memberGrid" aria-label="成员卡片列表"></section>
+
+        <p style="margin:20px 0 0;font-size:13px;color:var(--muted);">
+          注：本站不编造虚假成员资料。除主理人卡片外，上方示例卡用于呈现排版格式，群成员自愿提交破冰介绍后会陆续脱敏替换上架。
+        </p>
+
+        <section style="margin-top:64px;">
+          <div style="font-size:13.5px;font-weight:600;color:var(--accent);margin-bottom:8px;">群公约与破冰</div>
+
+          <details class="utility-details" open>
+            <summary>LSwithyou 进阶群三条公约</summary>
+            <div style="padding:0 2px 26px;font-size:15px;line-height:1.78;color:var(--muted-strong);max-width:720px;">
+              <ol id="rulesList" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;"></ol>
+              <p style="margin:14px 0 0;font-size:13.5px;color:var(--muted);">违反公约第一次警告，第二次将作清退处理。</p>
+            </div>
+          </details>
+
+          <details class="utility-details">
+            <summary>已入群成员破冰介绍模板</summary>
+            <div style="padding:0 2px 28px;font-size:15px;line-height:1.78;color:var(--muted-strong);max-width:720px;">
+              <p style="margin:0;">入群后先将群昵称改为「昵称 + 城市 + 阶段」（例如：爽爽 上海 大一），填好下方模板发到群里，愿意公开到花名册的我们会脱敏整理上架：</p>
+              <pre class="template-pre" id="icebreakerPre"></pre>
+              <button type="button" class="btn btn-primary" onclick="window.copyText(window.ICEBREAKER_TEMPLATE, '破冰模板已复制，填完发到群里即可')">
+                复制破冰模板
+              </button>
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <section class="join-section" id="join">
+      <div class="container">
+        <div id="ticketMount"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../assets/chrome.js"></script>
+  <script src="../assets/ticket.js"></script>
+  <script src="../data/members.js"></script>
+  <script>
+    window.mountChrome("members", "../");
+    window.mountTicket("ticketMount");
+
+    const host = window.HOST_MEMBER;
+    const members = window.MEMBERS_DATA || [];
+
+    if (host) {
+      document.getElementById("hostCard").innerHTML = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+            <span class="mono" style="font-size:13.5px;font-weight:600;">${host.code} · ${host.city} ${host.stage}</span>
+            <span style="font-size:12.5px;font-weight:600;color:var(--accent);">主理人</span>
+          </div>
+          <h2 style="margin:12px 0 6px;font-size:24px;font-weight:680;letter-spacing:-0.025em;">${host.nickname}</h2>
+          <p style="margin:0;font-size:14px;color:var(--muted);">${host.role}</p>
+          <div class="member-pitfall" style="margin-top:22px;">
+            <div style="font-size:12.5px;font-weight:600;color:var(--accent);margin-bottom:6px;">踩过最值的一脚坑</div>
+            ${host.pitfall}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:18px;">
+          <div class="member-row">
+            <div style="font-size:13px;color:var(--muted);">能提供</div>
+            <div>${host.offer}</div>
+          </div>
+          <div class="member-row">
+            <div style="font-size:13px;color:var(--muted);">在寻找</div>
+            <div>${host.need}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    const citySel = document.getElementById("cityFilter");
+    const stageSel = document.getElementById("stageFilter");
+    const searchInput = document.getElementById("searchInput");
+
+    [...new Set(members.map((m) => m.city))].forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = `城市：${c}`;
+      citySel.appendChild(opt);
+    });
+
+    [...new Set(members.map((m) => m.stage))].forEach((s) => {
+      const opt = document.createElement("option");
+      opt.value = s;
+      opt.textContent = `阶段：${s}`;
+      stageSel.appendChild(opt);
+    });
+
+    document.getElementById("rulesList").innerHTML = (window.CLUB_RULES || [])
+      .map((r) => `<li>${r}</li>`)
+      .join("");
+    document.getElementById("icebreakerPre").textContent = window.ICEBREAKER_TEMPLATE || "";
+
+    function renderMembers() {
+      const cVal = citySel.value;
+      const sVal = stageSel.value;
+      const q = (searchInput.value || "").trim().toLowerCase();
+
+      const filtered = members.filter((m) => {
+        if (cVal !== "全部" && m.city !== cVal) return false;
+        if (sVal !== "全部" && m.stage !== sVal) return false;
+        if (q) {
+          const hay = [m.nickname, m.city, m.stage, m.role, m.offer, m.need, m.pitfall, ...(m.tags || [])]
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("memberGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:36px 0;text-align:center;color:var(--muted);">没有找到匹配的成员卡片，换个关键词试试。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (m) => `
+          <article class="member-card" style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+              <div>
+                <div class="mono" style="font-size:13.5px;font-weight:600;">${m.code} · ${m.city} ${m.stage}</div>
+                <div style="font-size:14px;color:var(--muted-strong);margin-top:4px;">${m.nickname}</div>
+              </div>
+              <span style="font-size:12px;color:var(--muted);">${m.isSample ? "格式示例" : "群成员"}</span>
+            </div>
+
+            <div class="member-row">
+              <div style="font-size:13px;color:var(--muted);">能提供</div>
+              <div>${m.offer}</div>
+            </div>
+            <div class="member-row">
+              <div style="font-size:13px;color:var(--muted);">在寻找</div>
+              <div>${m.need}</div>
+            </div>
+
+            <div class="member-pitfall">
+              <div style="font-size:12.5px;font-weight:600;color:var(--accent);margin-bottom:6px;">踩过最值的一脚坑</div>
+              ${m.pitfall}
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    citySel.addEventListener("change", renderMembers);
+    stageSel.addEventListener("change", renderMembers);
+    searchInput.addEventListener("input", renderMembers);
+    renderMembers();
+  </script>
+</body>
+</html>

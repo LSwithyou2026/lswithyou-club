@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>深夜圆桌 · LSwithyou 进阶群</title>
+  <meta name="description" content="LSwithyou 进阶群深夜圆桌档案：按 5 大高频主题与夜话时间轴浏览真实脱敏交锋与避坑清单。" />
+  <meta property="og:title" content="深夜圆桌 · LSwithyou 进阶群" />
+  <meta property="og:description" content="不给标准答案，保留不同年龄与处境之间的多方交锋，以及主理人爽爽的当场追问。" />
+  <link rel="canonical" href="https://club.liangshuang.me/roundtables/" />
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="hero-eyebrow" style="justify-content:flex-start;margin:0 0 12px;">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>4 场已归档 · 12.5 小时实录</span>
+        </div>
+        <h1 class="page-title">深夜圆桌</h1>
+        <p class="page-lead">
+          每周固定一晚，把真实的卡点摊在桌上。这里保留不同年龄和经历之间的碰撞、主理人爽爽的当场追问，以及你能直接带走的硬信息。
+        </p>
+
+        <div class="session-rhythm" id="sessionRhythm" aria-label="已归档夜话场次"></div>
+
+        <div class="controls-row">
+          <div class="pill-group" id="categoryPills" role="tablist" aria-label="按主题筛选"></div>
+          <div class="segmented" role="tablist" aria-label="切换浏览视图">
+            <button type="button" class="seg-btn is-active" data-view="topics">按主题</button>
+            <button type="button" class="seg-btn" data-view="timeline">夜话时间轴</button>
+          </div>
+        </div>
+
+        <section id="topicsView" class="index-list" aria-label="圆桌主题切片"></section>
+        <section id="timelineView" class="timeline" style="display:none;" aria-label="夜话时间轴"></section>
+      </div>
+    </section>
+
+    <section class="join-section" id="join">
+      <div class="container">
+        <div id="ticketMount"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../assets/chrome.js"></script>
+  <script src="../assets/ticket.js"></script>
+  <script src="../data/roundtables.js"></script>
+  <script>
+    window.mountChrome("roundtables", "../");
+    window.mountTicket("ticketMount");
+
+    let activeCat = "全部";
+    let activeView = "topics";
+
+    (function renderRhythm() {
+      const wrap = document.getElementById("sessionRhythm");
+      const sessions = (window.ROUNDTABLE_SESSIONS || []).slice().reverse();
+      const maxH = Math.max(...sessions.map((s) => s.hours), 4);
+      wrap.innerHTML = sessions
+        .map((s) => {
+          const pct = Math.round((s.hours / maxH) * 100);
+          return `
+            <button type="button" class="rhythm-card" data-jump-session="${s.id}">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);">
+                <span class="mono" style="color:var(--fg);font-weight:600;">${s.id}</span>
+                <span class="num">${s.date}</span>
+              </div>
+              <div class="num" style="font-size:22px;font-weight:700;letter-spacing:-0.03em;margin-top:8px;">${s.duration}</div>
+              <div style="margin-top:10px;height:3px;border-radius:99px;background:var(--surface-subtle);overflow:hidden;">
+                <div style="width:${pct}%;height:100%;background:var(--accent);border-radius:99px;"></div>
+              </div>
+              <div class="mono" style="margin-top:8px;font-size:11.5px;color:var(--muted);">${s.timeRange}</div>
+            </button>
+          `;
+        })
+        .join("");
+
+      wrap.querySelectorAll(".rhythm-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchView("timeline");
+          const target = document.getElementById("session-" + btn.getAttribute("data-jump-session"));
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+    })();
+
+    function renderPills() {
+      const wrap = document.getElementById("categoryPills");
+      const items = window.ROUNDTABLE_ITEMS || [];
+      const cats = (window.ROUNDTABLE_CATEGORIES || []).filter(
+        (cat) => cat === "全部" || items.some((x) => x.category === cat)
+      );
+      wrap.innerHTML = cats
+        .map((cat) => {
+          const count = cat === "全部" ? items.length : items.filter((x) => x.category === cat).length;
+          return `<button type="button" class="filter-pill ${cat === activeCat ? "is-active" : ""}" data-cat="${cat}">${cat} <span class="num" style="opacity:0.55;margin-left:2px;">${count}</span></button>`;
+        })
+        .join("");
+
+      wrap.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.getAttribute("data-cat");
+          if (activeView !== "topics") switchView("topics");
+          renderPills();
+          renderTopics();
+        });
+      });
+    }
+
+    function renderTopics(openId) {
+      const wrap = document.getElementById("topicsView");
+      const all = window.ROUNDTABLE_ITEMS || [];
+      const list = activeCat === "全部" ? all : all.filter((x) => x.category === activeCat);
+
+      wrap.innerHTML = list
+        .map((item, idx) => {
+          const shouldOpen = openId ? item.id === openId : idx === 0;
+          return `
+            <article class="index-row ${shouldOpen ? "is-open" : ""}" id="${item.id}">
+              <button type="button" class="index-trigger" aria-expanded="${shouldOpen}">
+                <span class="index-num mono">${item.num}</span>
+                <div>
+                  <div class="index-title">${item.title}</div>
+                  <div class="index-meta">
+                    <span class="nowrap" style="color:var(--accent);font-weight:500;">${item.category}</span>
+                    <span class="mono nowrap">${item.sessionId} · ${item.date}</span>
+                    <span class="nowrap">${item.voices.length} 方声音交锋</span>
+                  </div>
+                </div>
+                <span class="index-icon" aria-hidden="true">+</span>
+              </button>
+
+              <div class="index-panel">
+                <div class="rt-section">
+                  <div class="rt-label">真实处境</div>
+                  <p style="margin:0;font-size:15.5px;line-height:1.78;color:var(--muted-strong);">${item.situation}</p>
+                </div>
+
+                <div class="rt-section">
+                  <div class="rt-label">桌上的几种声音</div>
+                  <div class="rt-voices">
+                    ${item.voices
+                      .map(
+                        (v) => `
+                      <div>
+                        <div class="rt-voice-role ${v.isHost ? "is-host" : ""}">${v.role}</div>
+                        <p style="margin:0;font-size:15.5px;line-height:1.78;">${v.text}</p>
+                      </div>
+                    `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+
+                <div class="rt-section">
+                  <div class="rt-label">可带走的硬信息与避坑点</div>
+                  <ul class="rt-takeaways">
+                    ${item.takeaways.map((t) => `<li>${t}</li>`).join("")}
+                  </ul>
+                  ${item.disclaimer ? `<p style="margin:14px 0 0;font-size:13px;color:var(--muted);">${item.disclaimer}</p>` : ""}
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      wrap.querySelectorAll(".index-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const row = btn.closest(".index-row");
+          const isOpen = row.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
+    }
+
+    function renderTimeline() {
+      const wrap = document.getElementById("timelineView");
+      const sessions = window.ROUNDTABLE_SESSIONS || [];
+      const itemsById = {};
+      (window.ROUNDTABLE_ITEMS || []).forEach((it) => (itemsById[it.id] = it));
+
+      wrap.innerHTML = sessions
+        .map(
+          (s) => `
+          <article class="timeline-card" id="session-${s.id}">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-bottom:10px;">
+              <span class="mono" style="color:var(--accent);font-weight:600;">${s.id} · ${s.date}</span>
+              <span class="mono">${s.timeRange} · 共 ${s.duration}</span>
+            </div>
+            <h3 style="margin:0 0 8px;font-size:20px;font-weight:650;letter-spacing:-0.02em;">${s.title}</h3>
+            <p style="margin:0 0 18px;font-size:15px;line-height:1.72;color:var(--muted-strong);max-width:720px;">${s.summary}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              ${s.topicIds
+                .map((id) => itemsById[id])
+                .filter(Boolean)
+                .map(
+                  (it) =>
+                    `<button type="button" class="filter-pill" data-jump="${it.id}">读切片：${it.title} →</button>`
+                )
+                .join("")}
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      wrap.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-jump");
+          activeCat = "全部";
+          renderPills();
+          switchView("topics");
+          renderTopics(id);
+          const target = document.getElementById(id);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+    }
+
+    function switchView(next) {
+      activeView = next;
+      document.querySelectorAll(".seg-btn").forEach((b) => {
+        b.classList.toggle("is-active", b.getAttribute("data-view") === next);
+      });
+      document.getElementById("topicsView").style.display = next === "topics" ? "block" : "none";
+      document.getElementById("timelineView").style.display = next === "timeline" ? "flex" : "none";
+    }
+
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+    });
+
+    const hashId = window.location.hash ? window.location.hash.slice(1) : "";
+    renderPills();
+    renderTopics(hashId);
+    renderTimeline();
+    if (hashId) {
+      setTimeout(() => {
+        const el = document.getElementById(hashId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 140);
+    }
+  </script>
+</body>
+</html>
