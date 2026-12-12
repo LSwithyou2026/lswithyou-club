@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>成员区 · LSwithyou Club</title>
+  <meta name="description" content="LSwithyou Club 成员专属空间：输入三位成员编号与群内暗号，查看完整语音文字纪要、真实需求板与匿名留言板。" />
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="hero hero--compact">
+      <div class="container">
+        <h1 class="hero-greeting" id="portal-hero-title">成员区 🔑</h1>
+        <p class="hero-sub" id="portal-hero-sub">输入你的三位成员编号与群内暗号，推门进入。</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px;padding-bottom:136px;">
+      <div class="container">
+        <!-- Minimalist 3-Digit Member Code + Group Passcode Gate -->
+        <form class="gate-box" id="member-gate" novalidate>
+          <div class="gate-fields">
+            <div class="gate-field">
+              <label for="member-code">三位成员编号</label>
+              <input class="gate-input mono" id="member-code" type="text" inputmode="numeric" maxlength="3" placeholder="001" autocomplete="off" required />
+            </div>
+            <div class="gate-field">
+              <label for="member-pass">群内暗号</label>
+              <input class="gate-input" id="member-pass" type="password" placeholder="输入群公告暗号" autocomplete="off" required />
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <button class="btn btn-primary" type="submit">推门进入 →</button>
+            <a class="text-link" href="../join/">还不是成员？了解加入方式 →</a>
+          </div>
+          <p class="gate-error" id="gate-error" aria-live="polite"></p>
+        </form>
+
+        <!-- Unlocked Member-Only Workspace (Strictly the 2 Chosen Perks) -->
+        <div class="member-portal" id="member-portal">
+          <div class="portal-bar">
+            <div class="portal-tabs" role="tablist">
+              <button class="portal-tab is-active" type="button" data-ptab="archive">完整语音与文字纪要</button>
+              <button class="portal-tab" type="button" data-ptab="board">真实需求板 · 匿名留言</button>
+            </div>
+            <button class="text-link" id="portal-logout" type="button" style="font-size:13.5px;">切换编号</button>
+          </div>
+
+          <!-- Perk 1: Full Audio Replay & Uncut Transcripts -->
+          <div class="portal-pane is-active" data-ppane="archive" id="sessions-archive"></div>
+
+          <!-- Perk 2: Real Requests Board + Anonymous Wall -->
+          <div class="portal-pane" data-ppane="board">
+            <form class="board-composer" id="board-form">
+              <textarea class="board-textarea" id="board-input" placeholder="写下你当下想找的搭子、具体需求，或者勾选匿名留一句真心话 / 下期圆桌点菜……"></textarea>
+              <div class="board-controls">
+                <div class="board-checks">
+                  <label class="board-check">
+                    <input type="radio" name="postType" value="需求" checked />
+                    <span>真实需求 / 找搭子</span>
+                  </label>
+                  <label class="board-check">
+                    <input type="radio" name="postType" value="匿名留言" />
+                    <span>匿名留言</span>
+                  </label>
+                </div>
+                <button class="btn btn-primary" type="submit" style="height:38px;padding:0 18px;font-size:13.5px;">发到墙上</button>
+              </div>
+            </form>
+
+            <div class="board-feed" id="board-feed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../assets/chrome.js"></script>
+  <script src="../data/roundtables.js"></script>
+  <script src="../data/board.js"></script>
+  <script>
+    window.mountClubChrome("member", "../");
+
+    const VALID_PASSWORDS = ["withyou", "lswithyou"];
+    const gateForm = document.getElementById("member-gate");
+    const gateError = document.getElementById("gate-error");
+    const portal = document.getElementById("member-portal");
+    const heroTitle = document.getElementById("portal-hero-title");
+    const heroSub = document.getElementById("portal-hero-sub");
+    const logoutBtn = document.getElementById("portal-logout");
+
+    function renderSessions() {
+      const container = document.getElementById("sessions-archive");
+      if (!container) return;
+      const sessions = window.ROUNDTABLE_SESSIONS || [];
+      container.innerHTML = sessions.map((s) => `
+        <article class="session-row">
+          <div class="session-date">${s.id} · ${s.date}<br />${s.duration}</div>
+          <div>
+            <h2 class="session-title">${s.title}</h2>
+            <p class="session-summary">${s.summary}</p>
+          </div>
+          <div class="session-links">
+            <button class="text-link" type="button" data-replay="${s.id}" data-kind="audio">完整语音回放 ↗</button>
+            <button class="text-link" type="button" data-replay="${s.id}" data-kind="doc" style="opacity:0.62;">未删减文字纪要 →</button>
+          </div>
+        </article>
+      `).join("");
+
+      container.querySelectorAll("[data-replay]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sid = btn.getAttribute("data-replay");
+          const kind = btn.getAttribute("data-kind");
+          window.trackMemberEvent("member_archive_click", { sessionId: sid, kind });
+          window.showToast(kind === "audio" ? `${sid} 完整录音链接待主理人绑定加密网盘/飞书` : `${sid} 完整文字稿待绑定飞书私密文档`);
+        });
+      });
+    }
+
+    const localPosts = [...(window.MEMBER_BOARD_POSTS || [])];
+    function renderBoard() {
+      const feed = document.getElementById("board-feed");
+      if (!feed) return;
+      feed.innerHTML = localPosts.map((p) => `
+        <article class="board-post">
+          <div class="board-post-head">
+            <span><strong style="color:var(--fg);font-weight:580;">${p.author}</strong> · ${p.type}</span>
+            <span>${p.time}</span>
+          </div>
+          <p class="board-post-body">${p.body}</p>
+        </article>
+      `).join("");
+    }
+
+    function unlockAs(code) {
+      sessionStorage.setItem("ls-club-member-id", code);
+      if (gateForm) gateForm.style.display = "none";
+      if (portal) portal.classList.add("is-open");
+      if (heroTitle) heroTitle.textContent = `欢迎回来，No.${code} 👋`;
+      if (heroSub) heroSub.textContent = "这里是成员内部空间：完整语音纪要、真实需求板与匿名留言墙。";
+      window.trackMemberEvent("member_unlock", { code });
+      renderSessions();
+      renderBoard();
+    }
+
+    if (gateForm) {
+      gateForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const rawCode = (document.getElementById("member-code").value || "").trim();
+        const rawPass = (document.getElementById("member-pass").value || "").trim().toLowerCase();
+        if (!/^\d{3}$/.test(rawCode)) {
+          gateError.textContent = "请输入三位数字编号，例如 001。";
+          return;
+        }
+        if (!VALID_PASSWORDS.includes(rawPass)) {
+          gateError.textContent = "暗号不太对，可以回微信群公告看一眼。";
+          return;
+        }
+        gateError.textContent = "";
+        unlockAs(rawCode);
+      });
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", () => {
+        sessionStorage.removeItem("ls-club-member-id");
+        if (portal) portal.classList.remove("is-open");
+        if (gateForm) gateForm.style.display = "";
+        if (heroTitle) heroTitle.textContent = "成员区 🔑";
+        if (heroSub) heroSub.textContent = "输入你的三位成员编号与群内暗号，推门进入。";
+      });
+    }
+
+    // Portal tab switch
+    const pTabs = Array.from(document.querySelectorAll("[data-ptab]"));
+    const pPanes = Array.from(document.querySelectorAll("[data-ppane]"));
+    pTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.getAttribute("data-ptab");
+        pTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+        pPanes.forEach((p) => p.classList.toggle("is-active", p.getAttribute("data-ppane") === key));
+        window.trackMemberEvent("member_tab_switch", { tab: key });
+      });
+    });
+
+    // Live board composer (supports named No.001 or Anonymous)
+    const boardForm = document.getElementById("board-form");
+    if (boardForm) {
+      boardForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("board-input");
+        const text = (input.value || "").trim();
+        if (!text) return;
+        const typeEl = boardForm.querySelector('input[name="postType"]:checked');
+        const type = typeEl ? typeEl.value : "需求";
+        const code = sessionStorage.getItem("ls-club-member-id") || "001";
+        const isAnon = type === "匿名留言";
+        localPosts.unshift({
+          id: "p-" + Date.now(),
+          type,
+          author: isAnon ? "匿名成员" : `No.${code}`,
+          isAnon,
+          time: "刚刚",
+          body: text,
+        });
+        input.value = "";
+        renderBoard();
+        window.trackMemberEvent("member_board_post", { type, isAnon });
+        window.showToast(isAnon ? "已匿名发到留言墙" : "已发布到需求板");
+      });
+    }
+
+    const savedId = sessionStorage.getItem("ls-club-member-id");
+    if (savedId && /^\d{3}$/.test(savedId)) {
+      unlockAs(savedId);
+    }
+  </script>
+</body>
+</html>

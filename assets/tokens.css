@@ -1,55 +1,11 @@
 /* ==========================================================================
-   LSwithyou Twin-Sister Design Tokens v3 (Aligned 1:1 with liangshuang.me)
-   Default: Velvety Apple Charcoal Dark (#181818) + Gallery Light (#FFFFFF)
-   Signature Micro-Accent: 清冽松石青 (#2CD4BF / #0D8A7E, strictly ≤ 5%)
+   club.liangshuang.me v4 — 1:1 Sibling of liangshuang.me (4329 Light-First)
+   - Default Light Mode (#FFFFFF) — sunlit, relaxed living-room atmosphere
+   - Velvety Charcoal Contrast Band (#181818) & Dark Mode toggle
+   - Pure Apple Monochrome + Optical Liquid Glass — ZERO fluorescent teal
    ========================================================================== */
 
 :root,
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #181818;
-  --surface: #212122;
-  --surface-subtle: #28282A;
-  --surface-elevated: #2C2C2E;
-  --fg: #EDEDED;
-  --muted: #98989D;
-  --muted-strong: #C8C8CC;
-  --line: rgba(255, 255, 255, 0.068);
-  --line-strong: rgba(255, 255, 255, 0.14);
-
-  /* 清冽松石青微光 (≤ 5% visual budget) */
-  --accent: #2CD4BF;
-  --accent-hover: #5EEAD4;
-  --accent-soft: rgba(44, 212, 191, 0.11);
-  --accent-border: rgba(44, 212, 191, 0.30);
-  --accent-fg: #071B19;
-
-  /* Optical Liquid Glass (Dark) */
-  --glass-bg: rgba(30, 30, 32, 0.56);
-  --glass-bg-fallback: rgba(28, 28, 30, 0.94);
-  --glass-sheet: rgba(24, 24, 26, 0.84);
-  --glass-border: rgba(255, 255, 255, 0.15);
-  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
-  --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.28);
-  --droplet-bg: rgba(255, 255, 255, 0.13);
-  --droplet-rim: inset 0 1px 0 rgba(255, 255, 255, 0.26);
-
-  /* High-Contrast White Interactive Arena (Pop inside dark flow) */
-  --arena-bg: #FFFFFF;
-  --arena-surface: #F5F5F7;
-  --arena-fg: #1D1D1F;
-  --arena-muted: #6E6E73;
-  --arena-line: rgba(0, 0, 0, 0.07);
-  --arena-accent: #0D8A7E;
-  --arena-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
-
-  --stage-bg: #111112;
-  --finale-bg: #000000;
-  --shadow-card: 0 14px 38px rgba(0, 0, 0, 0.28);
-  --shadow-lift: 0 24px 56px rgba(0, 0, 0, 0.46);
-  --spotlight: rgba(255, 255, 255, 0.065);
-}
-
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #FFFFFF;
@@ -59,50 +15,80 @@
   --fg: #1D1D1F;
   --muted: #6E6E73;
   --muted-strong: #424245;
-  --line: rgba(0, 0, 0, 0.075);
-  --line-strong: rgba(0, 0, 0, 0.15);
+  --line: rgba(29, 29, 31, 0.08);
+  --line-strong: rgba(29, 29, 31, 0.14);
 
-  /* 清冽松石青 (Light) */
-  --accent: #0D8A7E;
-  --accent-hover: #0A7066;
-  --accent-soft: rgba(13, 138, 126, 0.09);
-  --accent-border: rgba(13, 138, 126, 0.28);
+  --accent: #1D1D1F;
+  --accent-hover: #000000;
+  --accent-soft: rgba(29, 29, 31, 0.055);
   --accent-fg: #FFFFFF;
 
-  /* Optical Liquid Glass (Light) */
-  --glass-bg: rgba(255, 255, 255, 0.64);
-  --glass-bg-fallback: rgba(255, 255, 255, 0.94);
-  --glass-sheet: rgba(250, 250, 252, 0.86);
-  --glass-border: rgba(0, 0, 0, 0.09);
-  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(0, 0, 0, 0.04);
-  --glass-shadow: 0 10px 34px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
-  --droplet-bg: rgba(0, 0, 0, 0.065);
-  --droplet-rim: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  /* Alternating Contrast Band (Velvety Charcoal inside Light Mode — Twin of 4329 #help) */
+  --band-alt-bg: #181818;
+  --band-alt-surface: #222224;
+  --band-alt-fg: #EDEDED;
+  --band-alt-muted: #98989D;
+  --band-alt-line: rgba(255, 255, 255, 0.10);
 
-  /* High-Contrast Arena in Light Mode */
-  --arena-bg: #F5F5F7;
-  --arena-surface: #FFFFFF;
-  --arena-fg: #1D1D1F;
-  --arena-muted: #6E6E73;
-  --arena-line: rgba(0, 0, 0, 0.07);
-  --arena-accent: #0D8A7E;
-  --arena-shadow: 0 20px 54px rgba(0, 0, 0, 0.07);
+  /* Frosted Light Optical Liquid Glass (Exact Twin of 4329 Light Nav) */
+  --glass-bg: rgba(236, 238, 243, 0.58);
+  --glass-bg-sheet: rgba(255, 255, 255, 0.90);
+  --glass-bg-fallback: rgba(255, 255, 255, 0.97);
+  --glass-border-outer: rgba(15, 23, 42, 0.10);
+  --glass-droplet-bg: rgba(255, 255, 255, 0.88);
+  --glass-droplet-border: rgba(15, 23, 42, 0.08);
+  --glass-shadow: 0 12px 38px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
 
-  --stage-bg: #111112;
-  --finale-bg: #000000;
-  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.045);
-  --shadow-lift: 0 20px 48px rgba(0, 0, 0, 0.095);
-  --spotlight: rgba(0, 0, 0, 0.038);
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.03), 0 14px 36px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.07), 0 24px 52px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #181818;
+  --surface: #212122;
+  --surface-subtle: #28282A;
+  --surface-elevated: #2C2C2E;
+  --fg: #EDEDED;
+  --muted: #98989D;
+  --muted-strong: #C8C8CC;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.13);
+
+  --accent: #EDEDED;
+  --accent-hover: #FFFFFF;
+  --accent-soft: rgba(255, 255, 255, 0.07);
+  --accent-fg: #141414;
+
+  /* Alternating Contrast Band (Gallery Light inside Dark Mode) */
+  --band-alt-bg: #F5F5F7;
+  --band-alt-surface: #FFFFFF;
+  --band-alt-fg: #1D1D1F;
+  --band-alt-muted: #6E6E73;
+  --band-alt-line: rgba(29, 29, 31, 0.10);
+
+  /* Dark Optical Liquid Glass */
+  --glass-bg: rgba(24, 24, 26, 0.42);
+  --glass-bg-sheet: rgba(28, 28, 30, 0.88);
+  --glass-bg-fallback: rgba(24, 24, 26, 0.96);
+  --glass-border-outer: rgba(255, 255, 255, 0.14);
+  --glass-droplet-bg: rgba(255, 255, 255, 0.14);
+  --glass-droplet-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 16px 44px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.22);
+
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.2), 0 16px 40px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.3), 0 26px 56px rgba(0, 0, 0, 0.42);
 }
 
 :root {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", sans-serif;
   --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --max-w: 1040px;
+  --wide-w: 1120px;
+  --reading-w: 700px;
   --radius-sm: 12px;
   --radius-md: 18px;
-  --radius-lg: 26px;
-  --radius-xl: 28px;
+  --radius-lg: 24px;
   --radius-pill: 999px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);

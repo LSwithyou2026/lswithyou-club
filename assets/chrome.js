@@ -1,471 +1,291 @@
 /* ==========================================================================
-   LSwithyou Club v3 Engine — 1:1 Twin Motion & Optical Liquid Glass of 4322
-   - Procedural SVG Convex-Bevel Refraction Filter (Chromium)
-   - Cursor Fresnel Specular Sheen + Spring-Physics Nav Droplet
-   - Scroll-Parting Word Cloud, Card Spotlights, Scroll-Assembling Finale Wordmark
-   - Blur-to-Sharp .emerge Reveal + Default Velvety Dark Mode (#181818)
+   club.liangshuang.me Chrome — 4-Item Liquid Glass Nav + Member 001 Analytics
    ========================================================================== */
-
 (function () {
-  const THEME_KEY = "lswithyou-club-theme-v3";
+  const THEME_KEY = "ls-club-v5-theme";
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch (e) {}
-    const btn = document.getElementById("themeToggleBtn");
-    if (btn) {
-      btn.setAttribute("aria-label", theme === "dark" ? "切换至浅色模式" : "切换至深色模式");
-      btn.setAttribute("title", theme === "dark" ? "切换至浅色模式" : "切换至深色模式");
-      btn.innerHTML =
-        theme === "dark"
-          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>`
-          : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
-    }
+    try { localStorage.setItem(THEME_KEY, theme); } catch {}
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    btn.setAttribute("aria-label", theme === "dark" ? "切换到浅色模式" : "切换到深色模式");
+    btn.innerHTML =
+      theme === "dark"
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
   }
 
-  function initTheme() {
-    let saved = null;
-    try {
-      saved = localStorage.getItem(THEME_KEY);
-    } catch (e) {}
-    applyTheme(saved || "dark");
-  }
-
-  window.toggleShuangTheme = function () {
-    const cur = document.documentElement.getAttribute("data-theme") || "dark";
-    const next = cur === "dark" ? "light" : "dark";
-    const btn = document.getElementById("themeToggleBtn");
-    if (btn) {
-      btn.classList.add("rotated");
-      setTimeout(() => btn.classList.remove("rotated"), 320);
-    }
-    applyTheme(next);
-  };
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem(THEME_KEY); } catch {}
+  applyTheme(savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light");
 
   window.showToast = function (msg) {
-    let el = document.getElementById("globalToast");
+    let el = document.getElementById("club-toast");
     if (!el) {
       el = document.createElement("div");
-      el.id = "globalToast";
+      el.id = "club-toast";
       el.className = "toast";
       document.body.appendChild(el);
     }
     el.textContent = msg;
     el.classList.add("show");
-    clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    clearTimeout(window.__clubToast);
+    window.__clubToast = setTimeout(() => el.classList.remove("show"), 2400);
   };
 
-  window.copyText = function (text, successMsg) {
+  window.copyText = function (text, msg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
-        () => window.showToast(successMsg || "已复制到剪贴板"),
-        () => fallbackCopy(text, successMsg)
+        () => window.showToast(msg || "已复制"),
+        () => fallbackCopy(text, msg)
       );
     } else {
-      fallbackCopy(text, successMsg);
+      fallbackCopy(text, msg);
     }
   };
 
-  function fallbackCopy(text, successMsg) {
+  function fallbackCopy(text, msg) {
     const ta = document.createElement("textarea");
     ta.value = text;
     ta.style.position = "fixed";
     ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
-    try {
-      document.execCommand("copy");
-      window.showToast(successMsg || "已复制到剪贴板");
-    } catch (e) {
-      window.showToast("请手动复制：" + text);
-    }
+    try { document.execCommand("copy"); window.showToast(msg || "已复制"); } catch {}
     document.body.removeChild(ta);
   }
 
-  /* Procedural SVG Convex-Bevel Displacement Filter for Chromium Optical Liquid Glass */
-  function initSvgLiquidLens() {
-    const isChromium = /Chrome|Edg|Chromium/.test(navigator.userAgent) && !/Firefox/.test(navigator.userAgent);
-    if (!isChromium || document.getElementById("liquid-glass-filter")) return;
+  /* Member 001 Behavior & Dwell-Time Hook (Ready for Umami / PostHog / Cloudflare Worker) */
+  const pageEnterTs = Date.now();
+  window.trackMemberEvent = function (eventName, extra) {
+    const memberId = sessionStorage.getItem("ls-club-member-id") || "guest";
+    const payload = Object.assign(
+      { memberId, event: eventName, path: location.pathname, ts: new Date().toISOString() },
+      extra || {}
+    );
     try {
-      const w = 256;
-      const h = 64;
-      const canvas = document.createElement("canvas");
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      const img = ctx.createImageData(w, h);
-      const data = img.data;
-      const r = h / 2;
-      const bevel = 14;
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const cx = Math.max(r, Math.min(w - r, x));
-          const dx = x - cx;
-          const dy = y - r;
-          const dist = Math.hypot(dx, dy);
-          const edgeDist = Math.max(0, r - dist);
-          let gx = 0;
-          let gy = 0;
-          if (edgeDist < bevel && dist > 0.001) {
-            const k = Math.pow(1 - edgeDist / bevel, 1.85);
-            gx = (dx / dist) * k;
-            gy = (dy / dist) * k;
-          }
-          const idx = (y * w + x) * 4;
-          data[idx] = Math.round(128 + gx * 120);
-          data[idx + 1] = Math.round(128 + gy * 120);
-          data[idx + 2] = 128;
-          data[idx + 3] = 255;
-        }
-      }
-      ctx.putImageData(img, 0, 0);
-      const url = canvas.toDataURL("image/png");
-
-      const svgNS = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(svgNS, "svg");
-      svg.setAttribute("aria-hidden", "true");
-      svg.style.cssText = "position:absolute;width:0;height:0;pointer-events:none;";
-      svg.innerHTML = `
-        <defs>
-          <filter id="liquid-glass-filter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feImage id="lg-displacement-img" href="${url}" result="disp" preserveAspectRatio="none" />
-            <feDisplacementMap in="SourceGraphic" in2="disp" scale="11" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </defs>
-      `;
-      document.body.appendChild(svg);
-      document.documentElement.classList.add("has-svg-lens");
-    } catch (e) {}
-  }
-
-  /* Spring-Physics Gliding Liquid Droplet + Fresnel Pointer Sheen */
-  function initLiquidNavbar() {
-    const pill = document.getElementById("navPill");
-    const track = document.getElementById("navTrack");
-    const droplet = document.getElementById("navDroplet");
-    if (!pill) return;
-
-    pill.addEventListener("pointermove", (e) => {
-      const rect = pill.getBoundingClientRect();
-      pill.style.setProperty("--lg-x", `${e.clientX - rect.left}px`);
-      pill.style.setProperty("--lg-y", `${e.clientY - rect.top}px`);
-    });
-
-    const onScroll = () => {
-      pill.classList.toggle("is-scrolled", window.scrollY > 36);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    if (!track || !droplet) return;
-    const items = Array.from(track.querySelectorAll(".nav-item"));
-    const activeEl = track.querySelector(".nav-item.is-active") || items[0];
-    if (!activeEl) return;
-
-    let targetX = activeEl.offsetLeft;
-    let targetW = activeEl.offsetWidth;
-    let curX = targetX;
-    let curW = targetW;
-    let velX = 0;
-    let velW = 0;
-    let rafId = null;
-
-    function tick() {
-      const stiffness = 0.22;
-      const damping = 0.68;
-      velX = (velX + (targetX - curX) * stiffness) * damping;
-      velW = (velW + (targetW - curW) * stiffness) * damping;
-      curX += velX;
-      curW += velW;
-
-      const speed = Math.min(Math.abs(velX), 26);
-      const stretchX = 1 + speed * 0.008;
-      const squashY = 1 - speed * 0.004;
-
-      droplet.style.width = `${Math.max(24, curW)}px`;
-      droplet.style.transform = `translate3d(${curX}px, 0, 0) scale(${stretchX.toFixed(3)}, ${squashY.toFixed(3)})`;
-
-      if (Math.abs(targetX - curX) > 0.15 || Math.abs(velX) > 0.15 || Math.abs(targetW - curW) > 0.15) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        droplet.style.width = `${targetW}px`;
-        droplet.style.transform = `translate3d(${targetX}px, 0, 0) scale(1, 1)`;
-        rafId = null;
-      }
+      const log = JSON.parse(localStorage.getItem("ls-club-telemetry-preview") || "[]");
+      log.push(payload);
+      localStorage.setItem("ls-club-telemetry-preview", JSON.stringify(log.slice(-60)));
+    } catch {}
+    if (window.umami && typeof window.umami.track === "function") {
+      window.umami.track(eventName, payload);
     }
-
-    function moveTo(el, instant) {
-      if (!el) return;
-      targetX = el.offsetLeft;
-      targetW = el.offsetWidth;
-      if (instant) {
-        curX = targetX;
-        curW = targetW;
-        velX = 0;
-        velW = 0;
-        droplet.style.width = `${curW}px`;
-        droplet.style.transform = `translate3d(${curX}px, 0, 0)`;
-        droplet.classList.add("is-ready");
-        return;
-      }
-      if (!rafId) rafId = requestAnimationFrame(tick);
+    if (window.posthog && typeof window.posthog.capture === "function") {
+      window.posthog.capture(eventName, payload);
     }
-
-    items.forEach((el) => {
-      el.addEventListener("pointerenter", () => moveTo(el, false));
-      el.addEventListener("focus", () => moveTo(el, false));
-    });
-    track.addEventListener("pointerleave", () => moveTo(activeEl, false));
-    window.addEventListener("resize", () => moveTo(activeEl, true));
-    requestAnimationFrame(() => moveTo(activeEl, true));
-  }
-
-  /* Blur-to-sharp .emerge Scroll Reveal */
-  let emergeObserver = null;
-  function revealInView() {
-    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-    document.querySelectorAll(".emerge:not(.is-visible)").forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.top < vh + 60 && r.bottom > -40) el.classList.add("is-visible");
-    });
-  }
-
-  window.refreshEmerge = function () {
-    const els = document.querySelectorAll(".emerge:not(.is-visible)");
-    if (!els.length) return;
-    if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-    if (!emergeObserver) {
-      emergeObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              emergeObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.02, rootMargin: "40px 0px 40px 0px" }
-      );
-      window.addEventListener("scroll", revealInView, { passive: true });
-      window.addEventListener("hashchange", () => setTimeout(revealInView, 80));
-    }
-    els.forEach((el) => emergeObserver.observe(el));
-    revealInView();
   };
 
-  /* Cursor Spotlight on Showcase Cards */
-  window.initSpotlights = function () {
-    document.querySelectorAll(".showcase-card").forEach((card) => {
-      if (card.dataset.spotBound) return;
-      card.dataset.spotBound = "1";
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        card.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
-    });
-  };
+  window.addEventListener("pagehide", () => {
+    const dwellSec = Math.round((Date.now() - pageEnterTs) / 1000);
+    window.trackMemberEvent("page_leave", { dwellSec });
+  });
 
-  /* Scroll-Parting Kinetic Word Cloud + Scroll-Assembling Giant Footer Wordmark */
-  function initScrollMotion() {
-    const wcSec = document.getElementById("wordcloud");
-    const wcSides = wcSec ? Array.from(wcSec.querySelectorAll(".wc-side")) : [];
-    const finale = document.getElementById("finaleFooter");
-    const chars = finale ? Array.from(finale.querySelectorAll(".name-char:not(.is-space)")) : [];
-    const btt = document.getElementById("backToTop");
-
-    const charSeeds = chars.map((_, i) => ({
-      dx: ((i % 2 === 0 ? -1 : 1) * (18 + ((i * 17) % 34))),
-      dy: 22 + ((i * 23) % 38),
-      rot: ((i % 2 === 0 ? -1 : 1) * (4 + ((i * 7) % 10))),
-    }));
-
-    function updateScroll() {
-      const vh = window.innerHeight || 800;
-
-      if (btt) btt.classList.toggle("show", window.scrollY > 360);
-
-      if (wcSec && wcSides.length) {
-        const rect = wcSec.getBoundingClientRect();
-        const prog = Math.max(0, Math.min(1, (vh * 0.55 - rect.top) / (vh * 0.95)));
-        wcSides.forEach((el) => {
-          const dir = el.dataset.wcDir === "left" ? -1 : 1;
-          const row = Number(el.dataset.wcRow || 0);
-          const tx = dir * prog * 138 * (1 + row * 0.22);
-          const op = 1 - prog * 0.68;
-          el.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
-          el.style.opacity = op.toFixed(3);
-        });
-      }
-
-      if (finale && chars.length) {
-        const rect = finale.getBoundingClientRect();
-        const raw = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.62)));
-        const eased = 1 - Math.pow(1 - raw, 3);
-        const inv = 1 - eased;
-        chars.forEach((ch, i) => {
-          const s = charSeeds[i];
-          ch.style.transform = `translate3d(${(s.dx * inv).toFixed(1)}px, ${(s.dy * inv).toFixed(1)}px, 0) rotate(${(s.rot * inv).toFixed(2)}deg)`;
-          ch.style.opacity = (0.28 + eased * 0.72).toFixed(3);
-        });
-      }
-    }
-
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll);
-    requestAnimationFrame(updateScroll);
-  }
-
-  /* Mount Header + Pure-Black Finale Footer */
-  window.mountChrome = function (activePage, rootPrefix) {
+  window.mountClubChrome = function (activeKey, rootPrefix) {
     const p = rootPrefix || "./";
-    const navItems = [
-      { id: "home", short: "首页", label: "首页", sub: "深夜场域与入场券", href: `${p}` },
-      { id: "roundtables", short: "圆桌", label: "深夜圆桌", sub: "多方交锋与时间轴", href: `${p}roundtables/` },
-      { id: "notes", short: "手记", label: "爽爽手记", sub: "一手实战与复盘", href: `${p}notes/` },
-      { id: "members", short: "成员", label: "花名册", sub: "脱敏样本与公约", href: `${p}members/` },
+    const items = [
+      { key: "home", label: "首页", href: p },
+      { key: "member", label: "成员区", href: p + "member/" },
+      { key: "join", label: "加入", href: p + "join/" },
     ];
 
-    const headerMount = document.getElementById("siteHeader");
-    if (headerMount) {
-      headerMount.innerHTML = `
-        <div class="nav-wrap">
-          <header class="nav-pill" id="navPill" role="banner">
-            <div class="nav-glass-lens" aria-hidden="true"></div>
-            <div class="nav-glass-sheen" aria-hidden="true"></div>
-
-            <a class="nav-brand-mobile" href="${p}">LSwithyou</a>
-
-            <nav class="nav-track" id="navTrack" aria-label="主导航">
-              <div class="nav-droplet" id="navDroplet" aria-hidden="true"></div>
-              ${navItems
-                .map(
-                  (item) =>
-                    `<a class="nav-item ${item.id === activePage ? "is-active" : ""}" href="${item.href}">${item.short}</a>`
-                )
-                .join("")}
-              <a class="nav-item" href="https://liangshuang.me/" target="_blank" rel="noopener noreferrer">Shuang ↗</a>
-            </nav>
-
-            <div class="nav-divider" aria-hidden="true"></div>
-
-            <div class="nav-actions">
-              <button id="themeToggleBtn" class="nav-icon-btn" type="button" onclick="window.toggleShuangTheme()" aria-label="切换主题"></button>
-              <a class="nav-cta-mini" href="${p}#join">加入</a>
-              <button class="nav-icon-btn mobile-menu-trigger" type="button" id="openSheetBtn" aria-label="打开导航">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
-              </button>
-            </div>
-          </header>
-        </div>
-
-        <div class="glass-backdrop" id="sheetBackdrop"></div>
-        <nav class="mobile-sheet" id="mobileSheet" aria-label="移动端导航">
-          <ul class="mobile-nav-list">
-            ${navItems
-              .map(
-                (item) => `
-              <li>
-                <a class="mobile-nav-link" href="${item.href}">
-                  <span>${item.label}</span>
-                  <span>${item.sub}</span>
-                </a>
-              </li>
-            `
-              )
-              .join("")}
-            <li>
-              <a class="mobile-nav-link" href="https://liangshuang.me/" target="_blank" rel="noopener noreferrer">
-                <span>个人官网 Shuang ↗</span>
-                <span>liangshuang.me</span>
-              </a>
-            </li>
-          </ul>
+    const headerEl = document.getElementById("siteHeader");
+    if (headerEl) {
+      headerEl.innerHTML = `
+      <header class="nav-wrap" role="banner">
+        <nav class="nav-pill" aria-label="Club Navigation">
+          <a class="mobile-brand" href="${p}">LSwithyou Club</a>
+          <div class="nav-links" id="nav-links">
+            <span class="nav-droplet" id="nav-droplet" aria-hidden="true"></span>
+            ${items.map((it) => `<a class="nav-link${activeKey === it.key ? " is-active" : ""}" href="${it.href}">${it.label}</a>`).join("")}
+            <a class="nav-link" href="https://liangshuang.me/" target="_blank" rel="noopener">主站 ↗</a>
+          </div>
+          <div class="nav-actions">
+            <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗模式"></button>
+            <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="打开菜单">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+            </button>
+          </div>
         </nav>
-      `;
+      </header>
 
-      const sheet = document.getElementById("mobileSheet");
-      const backdrop = document.getElementById("sheetBackdrop");
-      const openBtn = document.getElementById("openSheetBtn");
-      const close = () => {
-        sheet.classList.remove("open");
-        backdrop.classList.remove("open");
-      };
-      if (openBtn) {
-        openBtn.addEventListener("click", () => {
-          const isOpen = sheet.classList.toggle("open");
-          backdrop.classList.toggle("open", isOpen);
-        });
-      }
-      backdrop.addEventListener("click", close);
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") close();
+      <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer-card">
+          <div class="mobile-nav-list">
+            ${items.map((it) => `<a class="mobile-nav-link${activeKey === it.key ? " is-active" : ""}" href="${it.href}">${it.label}<span>→</span></a>`).join("")}
+            <a class="mobile-nav-link" href="https://liangshuang.me/" target="_blank" rel="noopener">主站<span>↗</span></a>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    const footerEl = document.getElementById("siteFooter");
+    if (footerEl) {
+      footerEl.innerHTML = `
+      <footer class="finale-footer" role="contentinfo">
+        <div class="container">
+          <div class="finale-wordmark" aria-label="LSWITHYOU CLUB">LSWITHYOU CLUB</div>
+          <div class="footer-bar">
+            <div class="footer-links">
+              <a href="${p}">首页</a>
+              <a href="${p}member/">成员区</a>
+              <a href="${p}join/">加入</a>
+              <a href="https://liangshuang.me/" target="_blank" rel="noopener">liangshuang.me ↗</a>
+            </div>
+            <div>在这里，我们和你一起成长</div>
+          </div>
+        </div>
+      </footer>
+
+      <div class="modal-backdrop" id="ticket-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="ticket-modal">
+          <button class="modal-close-x" id="ticket-modal-close" type="button" aria-label="关闭">×</button>
+          <div class="ticket-paper" id="ticket-paper">
+            <div class="ticket-left">
+              <div>
+                <h3 class="display-md" id="tk-title" style="margin-bottom:10px;">撕开票根，进来聊聊</h3>
+                <p id="tk-desc" style="margin:0;font-size:14.5px;line-height:1.75;color:var(--muted);">
+                  不用端着写长简历。加微信只用发一句「你现在的年级/阶段 + 最近想聊的一个小问题」就行。
+                </p>
+              </div>
+              <div class="ticket-unlocked" id="tk-unlocked">
+                <div style="font-size:13.5px;color:var(--muted);">微信：<strong style="color:var(--fg);font-family:var(--font-mono);">LSwithyou2026</strong>（备注 <strong id="tk-note-word" style="color:var(--fg);">club</strong>）</div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button class="btn btn-primary" id="tk-copy-wx" type="button" style="height:38px;padding:0 16px;font-size:13.5px;">复制微信号</button>
+                  <button class="btn btn-ghost" id="tk-copy-tpl" type="button" style="height:38px;padding:0 16px;font-size:13.5px;">复制一句开场白</button>
+                </div>
+              </div>
+            </div>
+            <button class="ticket-seam" id="tk-seam" type="button" aria-label="点击撕开">
+              <span class="seam-btn" aria-hidden="true">✂</span>
+            </button>
+            <div class="ticket-right">
+              <div>
+                <div class="mono" style="font-size:11px;color:var(--muted);">LSWITHYOU</div>
+                <div class="num" id="tk-price" style="font-size:26px;font-weight:700;letter-spacing:-0.03em;margin-top:8px;">¥199</div>
+                <div id="tk-price-sub" style="font-size:12.5px;color:var(--muted);margin-top:2px;">一次性长期入场</div>
+              </div>
+              <button class="btn btn-ghost" id="tk-tear-btn" type="button" style="width:100%;height:38px;font-size:13px;">点击撕开 ✂</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+    const tBtn = document.getElementById("theme-toggle");
+    if (tBtn) {
+      tBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(cur === "dark" ? "light" : "dark");
       });
     }
 
-    const footerMount = document.getElementById("siteFooter");
-    if (footerMount) {
-      const word = "LSWITHYOU CLUB";
-      const wordHtml = Array.from(word)
-        .map((c) => (c === " " ? `<span class="name-char is-space"></span>` : `<span class="name-char">${c}</span>`))
-        .join("");
-
-      footerMount.innerHTML = `
-        <footer class="finale-section" id="finaleFooter" role="contentinfo">
-          <div class="container">
-            <div class="name-assembly" aria-label="LSWITHYOU CLUB">${wordHtml}</div>
-
-            <div class="finale-tier">
-              <div class="finale-links">
-                <a href="${p}">首页</a>
-                <a href="${p}roundtables/">深夜圆桌</a>
-                <a href="${p}notes/">爽爽手记</a>
-                <a href="${p}members/">活人花名册</a>
-                <a href="${p}#join">入场券</a>
-              </div>
-              <div class="social-circles">
-                <button type="button" class="social-circle" title="复制微信号 LSwithyou2026" onclick="window.copyText('LSwithyou2026', '已复制微信号 LSwithyou2026 · 备注「club」即可')">微</button>
-                <a class="social-circle" href="https://x.com/LiangShuang2026" target="_blank" rel="noopener noreferrer" title="X @LiangShuang2026">X</a>
-                <a class="social-circle" href="https://liangshuang.me/" target="_blank" rel="noopener noreferrer" title="个人官网 liangshuang.me">主</a>
-              </div>
-            </div>
-
-            <div class="finale-tier">
-              <span>LSwithyou 进阶群 · 信息本身不值钱，值钱的是这里的人、信任和一起搞事的氛围。</span>
-              <div class="finale-links mono" style="font-size:12px;">
-                <span>v3.0</span>
-                <a href="${p}sitemap.xml">sitemap.xml</a>
-                <a href="${p}llms.txt">llms.txt</a>
-                <a href="https://liangshuang.me/" target="_blank" rel="noopener noreferrer">Shuang ↗</a>
-              </div>
-            </div>
-
-            <div class="finale-tier" style="font-size:12.5px;color:#6E6E73;">
-              <span>免责声明：本站所有涉及理财、Web3、商业保险及健康饮食的内容均为主理人与成员的个人学习笔记与多方观点记录，不构成任何投资、医疗或买卖建议。</span>
-              <span class="nowrap">© 2026 LSwithyou</span>
-            </div>
-          </div>
-        </footer>
-
-        <button type="button" class="back-to-top" id="backToTop" aria-label="返回顶部" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
-        </button>
-      `;
+    const mToggle = document.getElementById("mobile-toggle");
+    const mDrawer = document.getElementById("mobile-drawer");
+    if (mToggle && mDrawer) {
+      mToggle.addEventListener("click", () => mDrawer.classList.toggle("is-open"));
+      mDrawer.addEventListener("click", (e) => { if (e.target === mDrawer) mDrawer.classList.remove("is-open"); });
     }
 
-    initTheme();
-    initSvgLiquidLens();
-    initLiquidNavbar();
-    initScrollMotion();
-    window.initSpotlights();
-    requestAnimationFrame(window.refreshEmerge);
-    setTimeout(window.refreshEmerge, 140);
+    // Gliding spring droplet in Navbar
+    const navWrap = document.getElementById("nav-links");
+    const droplet = document.getElementById("nav-droplet");
+    const navLinks = navWrap ? Array.from(navWrap.querySelectorAll(".nav-link")) : [];
+    if (navWrap && droplet && navLinks.length) {
+      let s = { x: 0, w: 56, vx: 0, vw: 0, tx: 0, tw: 56, init: false, running: false };
+      const getActive = () => navLinks.find((l) => l.classList.contains("is-active")) || navLinks[0];
+      function setTarget(el, immediate) {
+        const wr = navWrap.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        if (!r.width) return;
+        s.tx = r.left - wr.left;
+        s.tw = r.width;
+        if (!s.init || immediate) {
+          s.x = s.tx; s.w = s.tw; s.vx = 0; s.vw = 0; s.init = true;
+          droplet.style.opacity = "1";
+          droplet.style.width = `${s.w}px`;
+          droplet.style.transform = `translate3d(${s.x}px, -50%, 0)`;
+          return;
+        }
+        if (!s.running) { s.running = true; requestAnimationFrame(step); }
+      }
+      function step() {
+        s.vx = (s.vx + (s.tx - s.x) * 0.22) * 0.68;
+        s.vw = (s.vw + (s.tw - s.w) * 0.22) * 0.68;
+        s.x += s.vx; s.w += s.vw;
+        droplet.style.width = `${Math.max(24, s.w)}px`;
+        droplet.style.transform = `translate3d(${s.x}px, -50%, 0)`;
+        if (Math.abs(s.tx - s.x) > 0.2 || Math.abs(s.vx) > 0.1 || Math.abs(s.tw - s.w) > 0.2) {
+          requestAnimationFrame(step);
+        } else {
+          s.x = s.tx; s.w = s.tw; s.running = false;
+          droplet.style.width = `${s.w}px`;
+          droplet.style.transform = `translate3d(${s.x}px, -50%, 0)`;
+        }
+      }
+      navLinks.forEach((l) => l.addEventListener("pointerenter", () => setTarget(l, false)));
+      navWrap.addEventListener("pointerleave", () => setTarget(getActive(), false));
+      setTarget(getActive(), true);
+      window.addEventListener("resize", () => setTarget(getActive(), true));
+    }
+
+    // Tear-off Ticket Modal
+    const backdrop = document.getElementById("ticket-modal-backdrop");
+    const paper = document.getElementById("ticket-paper");
+    const closeBtn = document.getElementById("ticket-modal-close");
+    const seam = document.getElementById("tk-seam");
+    const tearBtn = document.getElementById("tk-tear-btn");
+    const copyWx = document.getElementById("tk-copy-wx");
+    const copyTpl = document.getElementById("tk-copy-tpl");
+
+    let mode = "club";
+    window.openClubTicket = function (nextMode) {
+      mode = nextMode || "club";
+      if (!backdrop || !paper) return;
+      paper.classList.remove("is-torn");
+      if (tearBtn) tearBtn.textContent = "点击撕开 ✂";
+
+      const is1v1 = mode === "1v1";
+      document.getElementById("tk-title").textContent = is1v1 ? "先留一个卡住你的问题" : "撕开票根，进来聊聊";
+      document.getElementById("tk-desc").textContent = is1v1
+        ? "1v1 咨询目前价格待定。加微信发一句你当下最具体的一个卡点，开放后优先安排；如果帮不上忙我会直接劝退。"
+        : "不用端着写长简历。加微信只用发一句「你现在的年级/阶段 + 最近想聊的一个小问题」就行，刚起步也欢迎。";
+      document.getElementById("tk-price").textContent = is1v1 ? "价格待定" : "¥199";
+      document.getElementById("tk-price-sub").textContent = is1v1 ? "开放后优先通知" : "一次性长期入场";
+      document.getElementById("tk-note-word").textContent = is1v1 ? "1v1" : "club";
+
+      backdrop.classList.add("is-open");
+    };
+
+    function tearIt() {
+      if (!paper || paper.classList.contains("is-torn")) return;
+      paper.classList.add("is-torn");
+      if (tearBtn) tearBtn.textContent = "已撕开 ✓";
+      window.showToast("票根已撕开");
+    }
+    if (seam) seam.addEventListener("click", tearIt);
+    if (tearBtn) tearBtn.addEventListener("click", tearIt);
+    if (closeBtn) closeBtn.addEventListener("click", () => backdrop.classList.remove("is-open"));
+    if (backdrop) backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.classList.remove("is-open"); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && backdrop) backdrop.classList.remove("is-open"); });
+
+    if (copyWx) {
+      copyWx.addEventListener("click", () => {
+        const tag = mode === "1v1" ? "1v1" : "club";
+        window.copyText("LSwithyou2026", `已复制 LSwithyou2026（备注「${tag}」）`);
+      });
+    }
+    if (copyTpl) {
+      copyTpl.addEventListener("click", () => {
+        const tpl = mode === "1v1"
+          ? "爽爽你好，备注 1v1，我现在处于【年级/阶段】，最近卡住的一个具体问题是：【写一句】"
+          : "爽爽你好，备注 club，我现在处于【年级/阶段】，最近最想聊的一个话题是：【写一句】";
+        window.copyText(tpl, "已复制开场白");
+      });
+    }
+
+    window.trackMemberEvent("page_view", { page: activeKey });
   };
 })();
