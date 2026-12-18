@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>成员区 · LSwithyou Club</title>
-  <meta name="description" content="LSwithyou Club 成员专属空间：输入三位成员编号与群内暗号，查看完整语音文字纪要、真实需求板与匿名留言板。" />
+  <meta name="description" content="LSwithyou Club 内部成员区。输入三位成员编号与群内暗号，查看完整成员档案、作品展台、语音沉淀库与群内需求板。" />
   <link rel="stylesheet" href="../assets/tokens.css" />
   <link rel="stylesheet" href="../assets/base.css" />
 </head>
@@ -15,13 +15,13 @@
     <section class="hero hero--compact">
       <div class="container">
         <h1 class="hero-greeting" id="portal-hero-title">成员区 🔑</h1>
-        <p class="hero-sub" id="portal-hero-sub">输入你的三位成员编号与群内暗号，推门进入。</p>
+        <p class="hero-sub" id="portal-hero-sub">输入你的三位成员编号与群内暗号，推门进入内部档案与沉淀库。</p>
       </div>
     </section>
 
-    <section class="section" style="padding-top:20px;padding-bottom:136px;">
+    <section class="section" style="padding-top:16px;padding-bottom:132px;">
       <div class="container">
-        <!-- Minimalist 3-Digit Member Code + Group Passcode Gate -->
+        <!-- 3-Digit Member Code + Group Passcode Gate -->
         <form class="gate-box" id="member-gate" novalidate>
           <div class="gate-fields">
             <div class="gate-field">
@@ -40,39 +40,104 @@
           <p class="gate-error" id="gate-error" aria-live="polite"></p>
         </form>
 
-        <!-- Unlocked Member-Only Workspace (Strictly the 2 Chosen Perks) -->
+        <!-- Unlocked Internal Member Space -->
         <div class="member-portal" id="member-portal">
           <div class="portal-bar">
             <div class="portal-tabs" role="tablist">
-              <button class="portal-tab is-active" type="button" data-ptab="archive">完整语音与文字纪要</button>
-              <button class="portal-tab" type="button" data-ptab="board">真实需求板 · 匿名留言</button>
+              <button class="portal-tab is-active" type="button" data-ptab="directory">成员档案墙</button>
+              <button class="portal-tab" type="button" data-ptab="showcase">作品展台</button>
+              <button class="portal-tab" type="button" data-ptab="archive">语音回放与沉淀</button>
+              <button class="portal-tab" type="button" data-ptab="board">需求板与资源</button>
             </div>
             <button class="text-link" id="portal-logout" type="button" style="font-size:13.5px;">切换编号</button>
           </div>
 
-          <!-- Perk 1: Full Audio Replay & Uncut Transcripts -->
-          <div class="portal-pane is-active" data-ppane="archive" id="sessions-archive"></div>
+          <!-- Tab 1: 完整成员名录 / 档案墙 -->
+          <div class="portal-pane is-active" data-ppane="directory">
+            <div class="filter-row">
+              <div class="filter-pills" id="dir-filters"></div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <input class="portal-search" id="dir-search" type="search" placeholder="搜索昵称、城市或技能..." aria-label="搜索成员档案" />
+                <button class="btn btn-ghost" id="copy-icebreaker-btn" type="button" style="height:34px;padding:0 14px;font-size:13px;">复制破冰介绍模板</button>
+              </div>
+            </div>
+            <div class="directory-grid" id="directory-grid"></div>
+          </div>
 
-          <!-- Perk 2: Real Requests Board + Anonymous Wall -->
-          <div class="portal-pane" data-ppane="board">
-            <form class="board-composer" id="board-form">
-              <textarea class="board-textarea" id="board-input" placeholder="写下你当下想找的搭子、具体需求，或者勾选匿名留一句真心话 / 下期圆桌点菜……"></textarea>
-              <div class="board-controls">
-                <div class="board-checks">
-                  <label class="board-check">
-                    <input type="radio" name="postType" value="需求" checked />
-                    <span>真实需求 / 找搭子</span>
-                  </label>
-                  <label class="board-check">
-                    <input type="radio" name="postType" value="匿名留言" />
-                    <span>匿名留言</span>
-                  </label>
+          <!-- Tab 2: 作品与产品完整展台 + 提交/更新入口 -->
+          <div class="portal-pane" data-ppane="showcase">
+            <div class="filter-row">
+              <div class="filter-pills" id="work-filters"></div>
+              <button class="btn btn-primary" id="toggle-submit-work" type="button" style="height:34px;padding:0 16px;font-size:13px;">+ 提交 / 更新作品</button>
+            </div>
+
+            <form class="submit-panel" id="work-submit-panel" hidden>
+              <div class="submit-grid">
+                <div class="form-field">
+                  <label for="wk-name">作品 / 项目名称</label>
+                  <input class="form-input" id="wk-name" type="text" placeholder="例如：AI 雅思口语对练工具" required />
                 </div>
-                <button class="btn btn-primary" type="submit" style="height:38px;padding:0 18px;font-size:13.5px;">发到墙上</button>
+                <div class="form-field">
+                  <label for="wk-status">当前状态</label>
+                  <select class="form-select" id="wk-status">
+                    <option value="已上线">已上线</option>
+                    <option value="内测中">内测中</option>
+                    <option value="调研沉淀">调研沉淀</option>
+                    <option value="持续迭代">持续迭代</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="wk-category">所属方向</label>
+                  <select class="form-select" id="wk-category">
+                    <option value="AI">AI</option>
+                    <option value="出海">出海</option>
+                    <option value="搞钱">搞钱</option>
+                    <option value="大学">大学</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="wk-url">体验链接或文档地址（可选）</label>
+                  <input class="form-input" id="wk-url" type="url" placeholder="https://..." />
+                </div>
+              </div>
+              <div class="form-field" style="margin-bottom:14px;">
+                <label for="wk-tagline">一句话说明</label>
+                <input class="form-input" id="wk-tagline" type="text" placeholder="它解决什么问题，或者你做出了什么成果？" required />
+              </div>
+              <div class="form-field" style="margin-bottom:18px;">
+                <label for="wk-pain">起因 / 卡点</label>
+                <input class="form-input" id="wk-pain" type="text" placeholder="当时为什么想做这个，或者踩过什么坑？" required />
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <button class="btn btn-primary" type="submit" style="height:36px;padding:0 18px;font-size:13.5px;">生成预览并复制投稿文本</button>
+                <span class="quiet-note" style="font-size:13px;">点击后会立刻在当前页面预览，并复制格式化投稿内容，直接发群里或私信爽爽即可同步上架。</span>
               </div>
             </form>
 
-            <div class="board-feed" id="board-feed"></div>
+            <div class="showcase-grid showcase-grid--two" id="portal-showcase-grid"></div>
+          </div>
+
+          <!-- Tab 3: 语音回放与讨论沉淀库 -->
+          <div class="portal-pane" data-ppane="archive">
+            <div id="sessions-archive"></div>
+          </div>
+
+          <!-- Tab 4: 群内需求板与实用资源清单 -->
+          <div class="portal-pane" data-ppane="board">
+            <div class="board-split">
+              <div>
+                <div class="filter-row" style="margin-bottom:16px;">
+                  <h2 class="subsec-heading" style="margin:0;">群内需求板</h2>
+                  <button class="btn btn-ghost" id="copy-board-tpl" type="button" style="height:32px;padding:0 13px;font-size:12.5px;">复制发帖模板</button>
+                </div>
+                <div class="filter-pills" id="board-filters" style="margin-bottom:14px;"></div>
+                <div class="board-feed" id="board-feed"></div>
+              </div>
+              <div>
+                <h2 class="subsec-heading">实用资源与踩坑清单</h2>
+                <div class="resource-list" id="resource-list"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -82,10 +147,19 @@
   <div id="siteFooter"></div>
 
   <script src="../assets/chrome.js"></script>
+  <script src="../data/members.js"></script>
+  <script src="../data/showcase.js"></script>
   <script src="../data/roundtables.js"></script>
   <script src="../data/board.js"></script>
   <script>
     window.mountClubChrome("member", "../");
+
+    const esc = (s) =>
+      String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 
     const VALID_PASSWORDS = ["withyou", "lswithyou"];
     const gateForm = document.getElementById("member-gate");
@@ -95,47 +169,207 @@
     const heroSub = document.getElementById("portal-hero-sub");
     const logoutBtn = document.getElementById("portal-logout");
 
+    let activeDirFilter = "全部";
+    let dirQuery = "";
+    let activeWorkFilter = "全部";
+    let activeBoardFilter = "全部";
+    let localWorks = (window.CLUB_SHOWCASE || []).slice();
+
+    const dirSearchEl = document.getElementById("dir-search");
+    if (dirSearchEl) {
+      dirSearchEl.addEventListener("input", () => {
+        dirQuery = (dirSearchEl.value || "").trim().toLowerCase();
+        renderDirectory();
+      });
+    }
+
+    function renderDirectory() {
+      const filtersEl = document.getElementById("dir-filters");
+      const gridEl = document.getElementById("directory-grid");
+      if (!filtersEl || !gridEl) return;
+
+      const dirs = ["全部", "大学", "出海", "AI", "搞钱"];
+      filtersEl.innerHTML = dirs
+        .map((d) => `<button class="filter-pill${activeDirFilter === d ? " is-active" : ""}" type="button" data-dir="${d}">${d}</button>`)
+        .join("");
+
+      filtersEl.querySelectorAll("[data-dir]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeDirFilter = btn.getAttribute("data-dir");
+          renderDirectory();
+        });
+      });
+
+      const list = (window.REAL_MEMBERS || []).filter((m) => {
+        const matchDir = activeDirFilter === "全部" || (m.direction || []).includes(activeDirFilter);
+        if (!matchDir) return false;
+        if (!dirQuery) return true;
+        const hay = `${m.nickname} ${m.city} ${m.age} ${m.stage} ${m.canOffer} ${m.needFull} ${(m.direction || []).join(" ")}`.toLowerCase();
+        return hay.includes(dirQuery);
+      });
+
+      if (!list.length) {
+        gridEl.innerHTML = `<p class="quiet-note">没有搜到匹配的成员，换个关键词试试。</p>`;
+        return;
+      }
+
+      gridEl.innerHTML = list
+        .map(
+          (m) => `
+          <article class="dir-card">
+            <div class="dir-card-head">
+              <div>
+                <span class="member-mini-name">${esc(m.nickname)}</span>
+                <span class="mono muted" style="font-size:12px;margin-left:8px;">No.${esc(m.code)}</span>
+              </div>
+              <span class="pill-tag">${esc(m.status || "交流开放")}</span>
+            </div>
+            <div class="dir-card-meta">${esc(m.age)} · ${esc(m.city)} · ${esc(m.stage)}</div>
+            <p class="dir-card-line"><strong>能提供：</strong>${esc(m.canOffer || m.oneLiner)}</p>
+            ${m.needFull ? `<p class="dir-card-line"><strong>在寻找：</strong>${esc(m.needFull)}</p>` : ""}
+            <div class="dir-card-tags">
+              ${(m.direction || []).map((t) => `<span class="pill-tag pill-tag--subtle">${esc(t)}</span>`).join("")}
+            </div>
+          </article>`
+        )
+        .join("");
+    }
+
+    function renderShowcase() {
+      const filtersEl = document.getElementById("work-filters");
+      const gridEl = document.getElementById("portal-showcase-grid");
+      if (!filtersEl || !gridEl) return;
+
+      const statuses = ["全部", "已上线", "内测中", "调研沉淀", "持续迭代"];
+      filtersEl.innerHTML = statuses
+        .map((s) => `<button class="filter-pill${activeWorkFilter === s ? " is-active" : ""}" type="button" data-wstatus="${s}">${s}</button>`)
+        .join("");
+
+      filtersEl.querySelectorAll("[data-wstatus]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeWorkFilter = btn.getAttribute("data-wstatus");
+          renderShowcase();
+        });
+      });
+
+      const list = localWorks.filter((w) => activeWorkFilter === "全部" || w.status === activeWorkFilter);
+      if (!list.length) {
+        gridEl.innerHTML = `<p class="quiet-note">当前筛选下还没有作品，欢迎点击右上角提交你的项目。</p>`;
+        return;
+      }
+
+      gridEl.innerHTML = list
+        .map((w) => {
+          const hasUrl = typeof w.url === "string" && /^https?:\/\//.test(w.url);
+          const actionHtml = hasUrl
+            ? `<a class="work-link" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.urlLabel || "访问链接 ↗")}</a>`
+            : `<span class="work-link--muted">${esc(w.urlLabel || "群内交流查看")}</span>`;
+          return `
+          <article class="work-card">
+            <div class="work-card-top">
+              <span class="pill-tag">${esc(w.status)}</span>
+              <span class="pill-tag pill-tag--subtle">${esc(w.category)}</span>
+            </div>
+            <h3 class="work-title">${esc(w.name)}</h3>
+            <p class="work-tagline">${esc(w.tagline)}</p>
+            <p class="work-pain"><strong>起因 / 卡点：</strong>${esc(w.painPoint)}</p>
+            <div class="work-foot">
+              <span>${esc(w.creator)}</span>
+              ${actionHtml}
+            </div>
+          </article>`;
+        })
+        .join("");
+    }
+
     function renderSessions() {
       const container = document.getElementById("sessions-archive");
       if (!container) return;
       const sessions = window.ROUNDTABLE_SESSIONS || [];
-      container.innerHTML = sessions.map((s) => `
-        <article class="session-row">
-          <div class="session-date">${s.id} · ${s.date}<br />${s.duration}</div>
-          <div>
-            <h2 class="session-title">${s.title}</h2>
-            <p class="session-summary">${s.summary}</p>
-          </div>
-          <div class="session-links">
-            <button class="text-link" type="button" data-replay="${s.id}" data-kind="audio">完整语音回放 ↗</button>
-            <button class="text-link" type="button" data-replay="${s.id}" data-kind="doc" style="opacity:0.62;">未删减文字纪要 →</button>
-          </div>
-        </article>
-      `).join("");
-
-      container.querySelectorAll("[data-replay]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const sid = btn.getAttribute("data-replay");
-          const kind = btn.getAttribute("data-kind");
-          window.trackMemberEvent("member_archive_click", { sessionId: sid, kind });
-          window.showToast(kind === "audio" ? `${sid} 完整录音链接待主理人绑定加密网盘/飞书` : `${sid} 完整文字稿待绑定飞书私密文档`);
-        });
-      });
+      container.innerHTML = sessions
+        .map((s) => {
+          const hasAudio = typeof s.audioUrl === "string" && /^https?:\/\//.test(s.audioUrl);
+          const hasNotes = typeof s.notesUrl === "string" && /^https?:\/\//.test(s.notesUrl);
+          const linksHtml =
+            hasAudio || hasNotes
+              ? `${hasAudio ? `<a class="text-link" href="${esc(s.audioUrl)}" target="_blank" rel="noopener">听完整回放 ↗</a>` : ""}
+                 ${hasNotes ? `<a class="text-link" href="${esc(s.notesUrl)}" target="_blank" rel="noopener">看文字纪要 ↗</a>` : ""}`
+              : `<span class="quiet-note" style="font-size:13px;">完整回放与纪要链接可在微信群公告查看</span>`;
+          return `
+          <article class="session-row">
+            <div class="session-date">${esc(s.id)} · ${esc(s.date)}<br />${esc(s.duration)}</div>
+            <div>
+              <h2 class="session-title">${esc(s.title)}</h2>
+              <p class="session-summary">${esc(s.summary)}</p>
+              ${
+                (s.highlights || []).length
+                  ? `<ul class="session-highlights">${s.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>`
+                  : ""
+              }
+              <div class="session-meta-row">
+                ${(s.tags || []).map((t) => `<span class="pill-tag pill-tag--subtle">${esc(t)}</span>`).join("")}
+                <span style="margin-left:auto;display:inline-flex;gap:14px;flex-wrap:wrap;">${linksHtml}</span>
+              </div>
+            </div>
+          </article>`;
+        })
+        .join("");
     }
 
-    const localPosts = [...(window.MEMBER_BOARD_POSTS || [])];
-    function renderBoard() {
-      const feed = document.getElementById("board-feed");
-      if (!feed) return;
-      feed.innerHTML = localPosts.map((p) => `
-        <article class="board-post">
-          <div class="board-post-head">
-            <span><strong style="color:var(--fg);font-weight:580;">${p.author}</strong> · ${p.type}</span>
-            <span>${p.time}</span>
-          </div>
-          <p class="board-post-body">${p.body}</p>
-        </article>
-      `).join("");
+    function renderBoardAndResources() {
+      const filtersEl = document.getElementById("board-filters");
+      const feedEl = document.getElementById("board-feed");
+      const resEl = document.getElementById("resource-list");
+      if (!filtersEl || !feedEl || !resEl) return;
+
+      const types = ["全部", "找搭子", "求助", "匿名提问"];
+      filtersEl.innerHTML = types
+        .map((t) => `<button class="filter-pill${activeBoardFilter === t ? " is-active" : ""}" type="button" data-btype="${t}">${t}</button>`)
+        .join("");
+
+      filtersEl.querySelectorAll("[data-btype]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeBoardFilter = btn.getAttribute("data-btype");
+          renderBoardAndResources();
+        });
+      });
+
+      const posts = (window.MEMBER_BOARD_POSTS || []).filter(
+        (p) => activeBoardFilter === "全部" || p.type === activeBoardFilter
+      );
+      feedEl.innerHTML = posts
+        .map(
+          (p) => `
+          <article class="board-post">
+            <div class="board-post-head">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="pill-tag">${esc(p.type)}</span>
+                <span>${esc(p.author)}</span>
+              </div>
+              <span>${esc(p.time)}</span>
+            </div>
+            <p class="board-post-body">${esc(p.body)}</p>
+          </article>`
+        )
+        .join("");
+
+      const resources = window.CLUB_RESOURCES || [];
+      resEl.innerHTML = resources
+        .map((r) => {
+          const hasUrl = typeof r.url === "string" && /^https?:\/\//.test(r.url);
+          return `
+          <article class="resource-card">
+            <div class="resource-card-top">
+              <span>${esc(r.category)}</span>
+              <span>${esc(r.updated)}</span>
+            </div>
+            <h3 class="resource-title">
+              ${hasUrl ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:underline;">${esc(r.title)} ↗</a>` : esc(r.title)}
+            </h3>
+            <p class="resource-note">${esc(r.note)}</p>
+          </article>`;
+        })
+        .join("");
     }
 
     function unlockAs(code) {
@@ -143,10 +377,12 @@
       if (gateForm) gateForm.style.display = "none";
       if (portal) portal.classList.add("is-open");
       if (heroTitle) heroTitle.textContent = `欢迎回来，No.${code} 👋`;
-      if (heroSub) heroSub.textContent = "这里是成员内部空间：完整语音纪要、真实需求板与匿名留言墙。";
+      if (heroSub) heroSub.textContent = "这里是成员内部空间：档案墙、作品展台、语音沉淀与群内需求板都在这。";
       window.trackMemberEvent("member_unlock", { code });
+      renderDirectory();
+      renderShowcase();
       renderSessions();
-      renderBoard();
+      renderBoardAndResources();
     }
 
     if (gateForm) {
@@ -173,7 +409,7 @@
         if (portal) portal.classList.remove("is-open");
         if (gateForm) gateForm.style.display = "";
         if (heroTitle) heroTitle.textContent = "成员区 🔑";
-        if (heroSub) heroSub.textContent = "输入你的三位成员编号与群内暗号，推门进入。";
+        if (heroSub) heroSub.textContent = "输入你的三位成员编号与群内暗号，推门进入内部档案与沉淀库。";
       });
     }
 
@@ -189,30 +425,62 @@
       });
     });
 
-    // Live board composer (supports named No.001 or Anonymous)
-    const boardForm = document.getElementById("board-form");
-    if (boardForm) {
-      boardForm.addEventListener("submit", (e) => {
+    // Showcase submit panel toggle & submission
+    const toggleWorkBtn = document.getElementById("toggle-submit-work");
+    const workPanel = document.getElementById("work-submit-panel");
+    if (toggleWorkBtn && workPanel) {
+      toggleWorkBtn.addEventListener("click", () => {
+        const isHidden = workPanel.hasAttribute("hidden");
+        if (isHidden) {
+          workPanel.removeAttribute("hidden");
+          toggleWorkBtn.textContent = "收起表单";
+        } else {
+          workPanel.setAttribute("hidden", "");
+          toggleWorkBtn.textContent = "+ 提交 / 更新作品";
+        }
+      });
+
+      workPanel.addEventListener("submit", (e) => {
         e.preventDefault();
-        const input = document.getElementById("board-input");
-        const text = (input.value || "").trim();
-        if (!text) return;
-        const typeEl = boardForm.querySelector('input[name="postType"]:checked');
-        const type = typeEl ? typeEl.value : "需求";
-        const code = sessionStorage.getItem("ls-club-member-id") || "001";
-        const isAnon = type === "匿名留言";
-        localPosts.unshift({
-          id: "p-" + Date.now(),
-          type,
-          author: isAnon ? "匿名成员" : `No.${code}`,
-          isAnon,
-          time: "刚刚",
-          body: text,
-        });
-        input.value = "";
-        renderBoard();
-        window.trackMemberEvent("member_board_post", { type, isAnon });
-        window.showToast(isAnon ? "已匿名发到留言墙" : "已发布到需求板");
+        const memberCode = sessionStorage.getItem("ls-club-member-id") || "000";
+        const item = {
+          id: "wk-local-" + Date.now(),
+          featured: false,
+          name: document.getElementById("wk-name").value.trim(),
+          status: document.getElementById("wk-status").value,
+          category: document.getElementById("wk-category").value,
+          url: document.getElementById("wk-url").value.trim(),
+          urlLabel: "访问链接 ↗",
+          tagline: document.getElementById("wk-tagline").value.trim(),
+          painPoint: document.getElementById("wk-pain").value.trim(),
+          creator: `No.${memberCode}`,
+        };
+        if (!item.name || !item.tagline || !item.painPoint) return;
+
+        localWorks.unshift(item);
+        activeWorkFilter = "全部";
+        renderShowcase();
+        workPanel.reset();
+        workPanel.setAttribute("hidden", "");
+        toggleWorkBtn.textContent = "+ 提交 / 更新作品";
+
+        const copyPayload = `【作品展台提交】\n成员：No.${memberCode}\n作品名：${item.name}\n方向/状态：${item.category} · ${item.status}\n一句话说明：${item.tagline}\n起因/卡点：${item.painPoint}${item.url ? `\n链接：${item.url}` : ""}`;
+        window.copyText(copyPayload, "已添加本地预览，并复制投稿文本");
+      });
+    }
+
+    // Copy templates
+    const copyIceBtn = document.getElementById("copy-icebreaker-btn");
+    if (copyIceBtn) {
+      copyIceBtn.addEventListener("click", () => {
+        window.copyText(window.ICEBREAKER_TEMPLATE || "", "已复制入群破冰模板");
+      });
+    }
+    const copyBoardBtn = document.getElementById("copy-board-tpl");
+    if (copyBoardBtn) {
+      copyBoardBtn.addEventListener("click", () => {
+        const tpl = "【需求板发布】\n类型：找搭子 / 求助 / 匿名提问\n我的阶段：\n具体内容：\n希望怎么联系（或注明发给爽爽匿名上墙）：";
+        window.copyText(tpl, "已复制需求板发帖模板");
       });
     }
 

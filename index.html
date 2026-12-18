@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LSwithyou Club · 在这里，我们和你一起成长</title>
-  <meta name="description" content="LSwithyou Club — 一间纯白、安静、克制的同频青年俱乐部。在这里，我们和你一起成长。" />
+  <meta name="description" content="由梁爽主理的社群。日常经验分享、每周一次语音交流、线下活动优惠，一群 18–32 岁不太常规的人，把大学、出海、AI 和搞钱里的真实选择摊开聊。" />
   <link rel="canonical" href="https://club.liangshuang.me/" />
   <link rel="stylesheet" href="./assets/tokens.css" />
   <link rel="stylesheet" href="./assets/base.css" />
@@ -13,47 +13,107 @@
   <div id="siteHeader"></div>
 
   <main>
-    <!-- Pure Sunlit Hero (Zero eyebrow noise, zero pushy buttons, zero KPI cards!) -->
+    <!-- 1. 顶部定位与硬数据区 -->
     <section class="hero">
       <div class="container">
         <h1 class="hero-greeting">Hi!<span class="hero-spark" aria-hidden="true">✨</span>欢迎来到我们的 Club！</h1>
-        <p class="hero-sub">在这里，我们和你一起成长。</p>
+        <p class="hero-sub">由梁爽主理的社群。日常经验分享、每周一次语音交流、线下活动优惠，一群 18–32 岁不太常规的人，把大学、出海、AI 和搞钱里的真实选择<span class="hero-keep">摊开聊</span>。</p>
+        <p class="hero-fact">40 人 · 18–32 岁 · 大学生 92%</p>
+        <div class="hero-tags" aria-label="四个核心方向">
+          <span class="pill-tag">大学</span>
+          <span class="pill-tag">出海</span>
+          <span class="pill-tag">AI</span>
+          <span class="pill-tag">搞钱</span>
+        </div>
       </div>
     </section>
 
-    <!-- 桌上在聊什么 (Unboxed Hairline Editorial Dialogue + Quiet Interactive Vote) -->
-    <section class="section" id="dialogue" style="padding-top:32px;">
+    <!-- 2. 大家在聊什么？（横向左右滑动标签墙） -->
+    <section class="section" id="dialogue" style="padding-top:20px;">
       <div class="container">
         <div class="sec-title-row">
-          <h2 class="display-lg">桌上在聊什么</h2>
-          <a class="text-link" href="./member/">成员完整纪要 →</a>
+          <div>
+            <h2 class="display-lg">大家在聊什么？</h2>
+            <p class="sec-lead">来自每周语音圆桌与群内深聊的真实切口——去废话、留交锋，左右滑动浏览不同主题。</p>
+          </div>
+          <div class="rail-controls">
+            <button class="rail-btn" type="button" data-rail-prev="roundtable-slot" aria-label="向左滚动">←</button>
+            <button class="rail-btn" type="button" data-rail-next="roundtable-slot" aria-label="向右滚动">→</button>
+          </div>
         </div>
-
-        <div class="topic-tabs" id="topic-tabs" role="tablist" aria-label="圆桌话题"></div>
-        <div class="dialogue-stage" id="dialogue-stage"></div>
+        <div class="h-rail h-rail--topics" id="roundtable-slot"></div>
+        <div class="rail-hint">
+          <span>左右滑动查看全部 6 个讨论切口</span>
+          <a class="text-link" href="./member/">成员区看完整语音沉淀 →</a>
+        </div>
       </div>
     </section>
 
-    <!-- 我们是谁 (Public Living Member Wall — Unboxed Hairlines, Zero Cards!) -->
+    <!-- 3. 作品 / 产品展示台（精选橱窗） -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="sec-title-row">
+          <div>
+            <h2 class="display-lg">作品 / 产品展示台</h2>
+            <p class="sec-lead">不止在群里聊想法——这里记录成员亲手做出来的 App、网站、工具与副业尝试。</p>
+          </div>
+          <a class="text-link" href="./member/">成员区看全部与提交 →</a>
+        </div>
+        <div class="showcase-grid showcase-grid--two" id="showcase-slot"></div>
+      </div>
+    </section>
+
+    <!-- 4. 咨询案例与真实反馈 / 成员口碑 -->
+    <section class="section" id="feedback">
+      <div class="container">
+        <div class="sec-title-row">
+          <div>
+            <h2 class="display-lg">咨询案例与真实反馈</h2>
+            <p class="sec-lead">群内真实行动变化与原话反馈，不写广告词，只留真实体感。</p>
+          </div>
+        </div>
+        <div class="case-grid" id="feedback-slot"></div>
+        <div id="feedback-shots-slot" style="margin-top:28px;"></div>
+      </div>
+    </section>
+
+    <!-- 5. 或许，你会想认识他们：（全员名片横向左右滑动标签墙） -->
     <section class="section" id="members">
       <div class="container">
         <div class="sec-title-row">
-          <h2 class="display-lg">我们是谁</h2>
+          <div>
+            <h2 class="display-lg">或许，你会想认识他们：</h2>
+            <p class="sec-lead">已加入成员可以查看完整档案 + 群内直接链接本人</p>
+          </div>
+          <div class="rail-controls">
+            <button class="rail-btn" type="button" data-rail-prev="members-slot" aria-label="向左滚动">←</button>
+            <button class="rail-btn" type="button" data-rail-next="members-slot" aria-label="向右滚动">→</button>
+          </div>
         </div>
-
-        <div class="member-wall" id="member-wall"></div>
+        <div class="h-rail h-rail--members" id="members-slot"></div>
+        <div class="rail-hint">
+          <span id="members-rail-count">左右滑动浏览全部成员名片</span>
+          <a class="text-link" href="./member/">成员区查看完整档案墙 →</a>
+        </div>
       </div>
     </section>
 
-    <!-- 大家怎么说 (Pure White Pull-Quotes — Zero Box Clutter) -->
-    <section class="section" id="feedback" style="padding-bottom:132px;">
+    <!-- 6. 结尾轻转化卡片 -->
+    <section class="section" style="padding-top:28px;padding-bottom:124px;">
       <div class="container">
-        <div class="sec-title-row">
-          <h2 class="display-lg">大家怎么说</h2>
-          <a class="text-link" href="./join/">了解加入方式 →</a>
+        <div class="cta-strip">
+          <div class="cta-strip-copy">
+            <h3>如果你有一点点心动</h3>
+            <p>
+              还拿不准的话可以先看看加入页的初心信 + Q&amp;A +
+              <a href="https://liangshuang.me/" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--fg);">个人网站 ↗</a>
+            </p>
+          </div>
+          <div class="cta-strip-actions">
+            <a class="btn btn-ghost" href="./join/">我再看看</a>
+            <button class="btn btn-primary" type="button" onclick="window.openClubTicket('club')">直接冲 ✂</button>
+          </div>
         </div>
-
-        <div class="feedback-grid" id="feedback-grid"></div>
       </div>
     </section>
   </main>
@@ -62,106 +122,144 @@
 
   <script src="./assets/chrome.js"></script>
   <script src="./data/roundtables.js"></script>
-  <script src="./data/members.js"></script>
+  <script src="./data/showcase.js"></script>
   <script src="./data/feedback.js"></script>
+  <script src="./data/members.js"></script>
   <script>
     window.mountClubChrome("home", "./");
 
-    // 1. Unboxed Dialogue Switcher + Quiet Micro-Vote
     (function () {
-      const items = window.ROUNDTABLE_ITEMS || [];
-      const tabsEl = document.getElementById("topic-tabs");
-      const stageEl = document.getElementById("dialogue-stage");
-      if (!items.length || !tabsEl || !stageEl) return;
+      const esc = (s) =>
+        String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
 
-      let activeIdx = 0;
-      const votes = {};
-
-      function renderTabs() {
-        tabsEl.innerHTML = items
-          .map((it, i) => `<button type="button" class="topic-tab${i === activeIdx ? " is-active" : ""}" data-idx="${i}">${it.shortTab}</button>`)
-          .join("");
-        tabsEl.querySelectorAll(".topic-tab").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            activeIdx = Number(btn.getAttribute("data-idx"));
-            window.trackMemberEvent("dialogue_tab_click", { topic: items[activeIdx].id });
-            renderTabs();
-            renderStage();
-          });
-        });
-      }
-
-      function renderStage() {
-        const it = items[activeIdx];
-        const picked = votes[it.id] || null;
-        const pctA = picked === "A" ? Math.min(88, it.baseSplit + 3) : picked === "B" ? Math.max(12, it.baseSplit - 3) : it.baseSplit;
-        const pctB = 100 - pctA;
-
-        stageEl.innerHTML = `
-          <h3 class="dialogue-question">${it.title}</h3>
-          <div class="dialogue-cols">
-            ${it.voices.map((v) => `
-              <div>
-                <div class="dialogue-speaker${v.isHost ? " dialogue-speaker--host" : ""}">${v.role}</div>
-                <p class="dialogue-text">“${v.text}”</p>
+      // 2. 大家在聊什么？（横向标签墙）
+      const rtSlot = document.getElementById("roundtable-slot");
+      const rtItems = window.ROUNDTABLE_FEATURED || [];
+      if (rtSlot && rtItems.length) {
+        rtSlot.innerHTML = rtItems
+          .map(
+            (item) => `
+            <article class="rt-card">
+              <div class="rt-card-head">
+                <span class="rt-card-tag">${esc(item.tag)}</span>
+                <span class="mono muted" style="font-size:12px;">${esc(item.sessionId)}</span>
               </div>
-            `).join("")}
-          </div>
-          <div class="dialogue-vote">
-            <div class="vote-choices">
-              <span class="muted" style="font-size:13.5px;">当时你在桌上，会站哪边？</span>
-              <button type="button" class="vote-choice${picked === "A" ? " is-picked" : ""}" data-vote="A">${it.voteA}</button>
-              <button type="button" class="vote-choice${picked === "B" ? " is-picked" : ""}" data-vote="B">${it.voteB}</button>
-            </div>
-            <div class="vote-feedback">
-              ${
-                picked
-                  ? `<span class="num">${pctA}% / ${pctB}%</span>
-                     <span class="vote-line" aria-hidden="true"><span class="vote-line-fill" style="width:${pctA}%;"></span></span>
-                     <span>${it.voteNote}</span>`
-                  : `<span class="muted">${it.date} · ${it.category}</span>`
-              }
-            </div>
-          </div>`;
-
-        stageEl.querySelectorAll("[data-vote]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            votes[it.id] = btn.getAttribute("data-vote");
-            window.trackMemberEvent("dialogue_vote", { topic: it.id, side: votes[it.id] });
-            renderStage();
-          });
-        });
+              <h3 class="rt-card-title">${esc(item.title)}</h3>
+              <p class="rt-card-ctx">${esc(item.context)}</p>
+              <div class="rt-voices">
+                ${(item.voices || [])
+                  .map(
+                    (v) => `
+                    <div>
+                      <div class="rt-voice-speaker${v.isHost ? " rt-voice-speaker--host" : ""}">${esc(v.speaker)}</div>
+                      <p class="rt-voice-text">${esc(v.text)}</p>
+                    </div>`
+                  )
+                  .join("")}
+              </div>
+              ${item.takeaway ? `<p class="rt-takeaway">${esc(item.takeaway)}</p>` : ""}
+            </article>`
+          )
+          .join("");
       }
 
-      renderTabs();
-      renderStage();
-    })();
+      // 3. 作品 / 产品展示台（首页精选 4 个）
+      const workSlot = document.getElementById("showcase-slot");
+      const works = (window.CLUB_SHOWCASE || []).filter((w) => w.featured).slice(0, 4);
+      if (workSlot && works.length) {
+        workSlot.innerHTML = works
+          .map((w) => {
+            const hasUrl = typeof w.url === "string" && /^https?:\/\//.test(w.url);
+            const actionHtml = hasUrl
+              ? `<a class="work-link" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.urlLabel || "查看作品 ↗")}</a>`
+              : `<a class="work-link work-link--muted" href="./member/">${esc(w.urlLabel || "成员区查看")} →</a>`;
+            return `
+            <article class="work-card">
+              <div class="work-card-top">
+                <span class="pill-tag">${esc(w.status)}</span>
+                <span class="pill-tag pill-tag--subtle">${esc(w.category)}</span>
+              </div>
+              <h3 class="work-title">${esc(w.name)}</h3>
+              <p class="work-tagline">${esc(w.tagline)}</p>
+              <p class="work-pain"><strong>起因 / 卡点：</strong>${esc(w.painPoint)}</p>
+              <div class="work-foot">
+                <span>${esc(w.creator)}</span>
+                ${actionHtml}
+              </div>
+            </article>`;
+          })
+          .join("");
+      }
 
-    // 2. Unboxed Hairline Member Wall
-    (function () {
-      const wall = document.getElementById("member-wall");
-      if (!wall) return;
-      wall.innerHTML = (window.REAL_MEMBERS || []).map((m) => `
-        <div class="member-row">
-          <div>
-            <div class="member-name">${m.role}</div>
-            <div class="member-sub">${m.meta}</div>
-          </div>
-          <p class="member-say">${m.quote}</p>
-        </div>
-      `).join("");
-    })();
+      // 4. 咨询案例与真实反馈
+      const fbSlot = document.getElementById("feedback-slot");
+      const fbItems = (window.CLUB_FEEDBACK || []).slice(0, 3);
+      if (fbSlot && fbItems.length) {
+        fbSlot.innerHTML = fbItems
+          .map(
+            (fb) => `
+            <article class="case-card">
+              <div class="case-type">
+                <span class="pill-tag${fb.type === "1v1 咨询" ? " pill-tag--strong" : ""}">${esc(fb.type)}</span>
+              </div>
+              <p class="case-block"><span class="case-label">当时的卡点</span>${esc(fb.dilemma)}</p>
+              <p class="case-block case-block--result"><span class="case-label">变化 / 原话反馈</span>「${esc(fb.change)}」</p>
+              <div class="case-from">${esc(fb.from)}</div>
+            </article>`
+          )
+          .join("");
+      }
 
-    // 3. Unboxed White Pull-Quote Feedback
-    (function () {
-      const grid = document.getElementById("feedback-grid");
-      if (!grid) return;
-      grid.innerHTML = (window.CLUB_FEEDBACK || []).map((f) => `
-        <article class="feedback-item">
-          <p class="feedback-quote">“${f.quote}”</p>
-          <div class="feedback-from">${f.from}</div>
-        </article>
-      `).join("");
+      const shots = (window.CLUB_FEEDBACK_SHOTS || [])
+        .filter((src) => typeof src === "string" && /^(?:\.\/|\/)?assets\/feedback\/[A-Za-z0-9._/-]+$/.test(src))
+        .slice(0, 5);
+      const shotsSlot = document.getElementById("feedback-shots-slot");
+      if (shotsSlot && shots.length) {
+        shotsSlot.innerHTML = `<div class="feedback-grid">${shots
+          .map((src) => `<figure class="feedback-shot"><img src="${esc(src)}" alt="成员反馈截图"></figure>`)
+          .join("")}</div>`;
+      }
+
+      // 5. 或许，你会想认识他们：（全员名片横向滑动墙）
+      const memSlot = document.getElementById("members-slot");
+      const memCountEl = document.getElementById("members-rail-count");
+      const members = window.REAL_MEMBERS || [];
+      if (memSlot && members.length) {
+        if (memCountEl) {
+          memCountEl.textContent = `左右滑动浏览已收录的 ${members.length} 位成员名片`;
+        }
+        memSlot.innerHTML = members
+          .map(
+            (m) => `
+            <article class="member-mini-card">
+              <div class="member-mini-head">
+                <span class="member-mini-name">${esc(m.nickname)}</span>
+                <span class="member-mini-meta">${esc(m.age)} · ${esc(m.city)}</span>
+              </div>
+              <p class="member-mini-doing">${esc(m.oneLiner)}</p>
+              ${m.needShort ? `<p class="member-mini-need"><strong>在找：</strong>${esc(m.needShort)}</p>` : ""}
+            </article>`
+          )
+          .join("");
+      }
+
+      // Rail prev/next arrow buttons
+      document.querySelectorAll("[data-rail-prev]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const el = document.getElementById(btn.getAttribute("data-rail-prev"));
+          if (el) el.scrollBy({ left: -Math.min(420, el.clientWidth * 0.8), behavior: "smooth" });
+        });
+      });
+      document.querySelectorAll("[data-rail-next]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const el = document.getElementById(btn.getAttribute("data-rail-next"));
+          if (el) el.scrollBy({ left: Math.min(420, el.clientWidth * 0.8), behavior: "smooth" });
+        });
+      });
     })();
   </script>
 </body>

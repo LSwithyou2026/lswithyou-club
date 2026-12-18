@@ -86,8 +86,8 @@
     const p = rootPrefix || "./";
     const items = [
       { key: "home", label: "首页", href: p },
-      { key: "member", label: "成员区", href: p + "member/" },
       { key: "join", label: "加入", href: p + "join/" },
+      { key: "member", label: "成员区", href: p + "member/" },
     ];
 
     const headerEl = document.getElementById("siteHeader");
@@ -129,8 +129,8 @@
           <div class="footer-bar">
             <div class="footer-links">
               <a href="${p}">首页</a>
-              <a href="${p}member/">成员区</a>
               <a href="${p}join/">加入</a>
+              <a href="${p}member/">成员区</a>
               <a href="https://liangshuang.me/" target="_blank" rel="noopener">liangshuang.me ↗</a>
             </div>
             <div>在这里，我们和你一起成长</div>
@@ -144,9 +144,13 @@
           <div class="ticket-paper" id="ticket-paper">
             <div class="ticket-left">
               <div>
+                <div class="ticket-mode-switch" role="tablist" aria-label="确认参与方式">
+                  <button class="ticket-mode-btn is-active" id="tk-mode-club" type="button" data-tkmode="club">进阶群 · 长期同频</button>
+                  <button class="ticket-mode-btn" id="tk-mode-1v1" type="button" data-tkmode="1v1">1v1 · 单次咨询</button>
+                </div>
                 <h3 class="display-md" id="tk-title" style="margin-bottom:10px;">撕开票根，进来聊聊</h3>
                 <p id="tk-desc" style="margin:0;font-size:14.5px;line-height:1.75;color:var(--muted);">
-                  不用端着写长简历。加微信只用发一句「你现在的年级/阶段 + 最近想聊的一个小问题」就行。
+                  不用端着写长简历。确认好方向后撕开票根，加微信只用发一句「你现在的年级/阶段 + 最近想聊的一个小问题」就行。
                 </p>
               </div>
               <div class="ticket-unlocked" id="tk-unlocked">
@@ -162,7 +166,7 @@
             </button>
             <div class="ticket-right">
               <div>
-                <div class="mono" style="font-size:11px;color:var(--muted);">LSWITHYOU</div>
+                <div class="mono" style="font-size:12px;color:var(--muted);">LSWITHYOU</div>
                 <div class="num" id="tk-price" style="font-size:26px;font-weight:700;letter-spacing:-0.03em;margin-top:8px;">¥199</div>
                 <div id="tk-price-sub" style="font-size:12.5px;color:var(--muted);margin-top:2px;">一次性长期入场</div>
               </div>
@@ -241,23 +245,39 @@
     const copyTpl = document.getElementById("tk-copy-tpl");
 
     let mode = "club";
+    const modeBtns = Array.from(document.querySelectorAll("[data-tkmode]"));
+
+    function syncTicketMode(nextMode) {
+      mode = nextMode === "1v1" ? "1v1" : "club";
+      const is1v1 = mode === "1v1";
+      modeBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-tkmode") === mode));
+      document.getElementById("tk-title").textContent = is1v1 ? "1v1 深度咨询登记" : "撕开票根，进来聊聊";
+      document.getElementById("tk-desc").textContent = is1v1
+        ? "适合眼下有具体卡点需要一对一拆解的朋友。确认后撕开票根，加微信备注「1v1」发一句阶段与卡点即可排期。"
+        : "不用端着写长简历。确认进进阶群后撕开票根，加微信只用发一句「年级/阶段 + 最近想聊的一个小问题」就行。";
+      document.getElementById("tk-price").textContent = "¥199";
+      document.getElementById("tk-price-sub").textContent = is1v1 ? "单次内测价 · 先登记优先" : "一次性长期入场";
+      document.getElementById("tk-note-word").textContent = is1v1 ? "1v1" : "club";
+    }
+
+    modeBtns.forEach((b) => {
+      b.addEventListener("click", () => syncTicketMode(b.getAttribute("data-tkmode")));
+    });
+
     window.openClubTicket = function (nextMode) {
-      mode = nextMode || "club";
       if (!backdrop || !paper) return;
       paper.classList.remove("is-torn");
       if (tearBtn) tearBtn.textContent = "点击撕开 ✂";
-
-      const is1v1 = mode === "1v1";
-      document.getElementById("tk-title").textContent = is1v1 ? "先留一个卡住你的问题" : "撕开票根，进来聊聊";
-      document.getElementById("tk-desc").textContent = is1v1
-        ? "1v1 咨询目前价格待定。加微信发一句你当下最具体的一个卡点，开放后优先安排；如果帮不上忙我会直接劝退。"
-        : "不用端着写长简历。加微信只用发一句「你现在的年级/阶段 + 最近想聊的一个小问题」就行，刚起步也欢迎。";
-      document.getElementById("tk-price").textContent = is1v1 ? "价格待定" : "¥199";
-      document.getElementById("tk-price-sub").textContent = is1v1 ? "开放后优先通知" : "一次性长期入场";
-      document.getElementById("tk-note-word").textContent = is1v1 ? "1v1" : "club";
-
+      syncTicketMode(nextMode || "club");
       backdrop.classList.add("is-open");
+      backdrop.setAttribute("aria-hidden", "false");
     };
+
+    function closeTicket() {
+      if (!backdrop) return;
+      backdrop.classList.remove("is-open");
+      backdrop.setAttribute("aria-hidden", "true");
+    }
 
     function tearIt() {
       if (!paper || paper.classList.contains("is-torn")) return;
@@ -267,9 +287,9 @@
     }
     if (seam) seam.addEventListener("click", tearIt);
     if (tearBtn) tearBtn.addEventListener("click", tearIt);
-    if (closeBtn) closeBtn.addEventListener("click", () => backdrop.classList.remove("is-open"));
-    if (backdrop) backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.classList.remove("is-open"); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && backdrop) backdrop.classList.remove("is-open"); });
+    if (closeBtn) closeBtn.addEventListener("click", closeTicket);
+    if (backdrop) backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeTicket(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeTicket(); });
 
     if (copyWx) {
       copyWx.addEventListener("click", () => {

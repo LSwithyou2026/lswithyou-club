@@ -1,83 +1,88 @@
 /* ==========================================================================
-   club.liangshuang.me v4 — 1:1 Sibling of liangshuang.me (4329 Light-First)
-   - Default Light Mode (#FFFFFF) — sunlit, relaxed living-room atmosphere
-   - Velvety Charcoal Contrast Band (#181818) & Dark Mode toggle
-   - Pure Apple Monochrome + Optical Liquid Glass — ZERO fluorescent teal
+   club.liangshuang.me — Tone UI Inspired Pure-Static Design Tokens
+   - 90 / 9 / 1 Radix Sand × Pure Ink (Warm Alabaster Light + Warm Obsidian Dark)
+   - 1px top specular catchlight on Dark surfaces
+   - Concentric Apple G² Continuous Corner tokens + Overlay-Only CSS Glass
    ========================================================================== */
 
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #FFFFFF;
-  --surface: #F5F5F7;
-  --surface-subtle: #ECECEF;
+  --bg: #F7F7F5;
+  --surface: #EFEFEB;
+  --surface-subtle: #E6E6E0;
   --surface-elevated: #FFFFFF;
-  --fg: #1D1D1F;
-  --muted: #6E6E73;
-  --muted-strong: #424245;
-  --line: rgba(29, 29, 31, 0.08);
-  --line-strong: rgba(29, 29, 31, 0.14);
+  --fg: #1A1A17;
+  --muted: #66655F;
+  --muted-strong: #3E3D39;
+  --line: rgba(26, 26, 23, 0.08);
+  --line-strong: rgba(26, 26, 23, 0.15);
 
-  --accent: #1D1D1F;
+  --accent: #1A1A17;
   --accent-hover: #000000;
-  --accent-soft: rgba(29, 29, 31, 0.055);
+  --accent-soft: rgba(26, 26, 23, 0.06);
   --accent-fg: #FFFFFF;
 
-  /* Alternating Contrast Band (Velvety Charcoal inside Light Mode — Twin of 4329 #help) */
-  --band-alt-bg: #181818;
-  --band-alt-surface: #222224;
-  --band-alt-fg: #EDEDED;
-  --band-alt-muted: #98989D;
-  --band-alt-line: rgba(255, 255, 255, 0.10);
+  /* Alternating Contrast Band (Warm Obsidian inside Light Mode) */
+  --band-alt-bg: #141413;
+  --band-alt-surface: #1D1D1B;
+  --band-alt-fg: #F2F2EE;
+  --band-alt-muted: #9A9992;
+  --band-alt-line: rgba(242, 242, 238, 0.11);
 
-  /* Frosted Light Optical Liquid Glass (Exact Twin of 4329 Light Nav) */
-  --glass-bg: rgba(236, 238, 243, 0.58);
-  --glass-bg-sheet: rgba(255, 255, 255, 0.90);
-  --glass-bg-fallback: rgba(255, 255, 255, 0.97);
-  --glass-border-outer: rgba(15, 23, 42, 0.10);
-  --glass-droplet-bg: rgba(255, 255, 255, 0.88);
-  --glass-droplet-border: rgba(15, 23, 42, 0.08);
-  --glass-shadow: 0 12px 38px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  /* Overlay-Only Frosted Light Glass */
+  --glass-bg: rgba(247, 247, 245, 0.72);
+  --glass-bg-sheet: rgba(255, 255, 255, 0.92);
+  --glass-bg-fallback: #FFFFFF;
+  --glass-border-outer: rgba(26, 26, 23, 0.10);
+  --glass-droplet-bg: rgba(255, 255, 255, 0.94);
+  --glass-droplet-border: rgba(26, 26, 23, 0.08);
+  --glass-shadow: 0 10px 32px rgba(26, 26, 23, 0.07), 0 1px 2px rgba(26, 26, 23, 0.04);
 
-  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.03), 0 14px 36px rgba(0, 0, 0, 0.05);
-  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.07), 0 24px 52px rgba(0, 0, 0, 0.08);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-card: 0 1px 2px rgba(26, 26, 23, 0.03), 0 6px 20px rgba(26, 26, 23, 0.025);
+  --shadow-soft: 0 2px 8px rgba(26, 26, 23, 0.04), 0 14px 32px rgba(26, 26, 23, 0.055);
+  --shadow-hover: 0 10px 28px rgba(26, 26, 23, 0.07), 0 24px 48px rgba(26, 26, 23, 0.08);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #181818;
-  --surface: #212122;
-  --surface-subtle: #28282A;
-  --surface-elevated: #2C2C2E;
-  --fg: #EDEDED;
-  --muted: #98989D;
-  --muted-strong: #C8C8CC;
-  --line: rgba(255, 255, 255, 0.07);
-  --line-strong: rgba(255, 255, 255, 0.13);
+  --bg: #111110;
+  --surface: #191918;
+  --surface-subtle: #232321;
+  --surface-elevated: #1D1D1B;
+  --fg: #F2F2EE;
+  --muted: #9A9992;
+  --muted-strong: #CBCAC3;
+  --line: rgba(242, 242, 238, 0.08);
+  --line-strong: rgba(242, 242, 238, 0.15);
 
-  --accent: #EDEDED;
+  --accent: #F2F2EE;
   --accent-hover: #FFFFFF;
-  --accent-soft: rgba(255, 255, 255, 0.07);
-  --accent-fg: #141414;
+  --accent-soft: rgba(242, 242, 238, 0.08);
+  --accent-fg: #111110;
 
-  /* Alternating Contrast Band (Gallery Light inside Dark Mode) */
-  --band-alt-bg: #F5F5F7;
+  /* Alternating Contrast Band (Warm Alabaster Paper inside Dark Mode) */
+  --band-alt-bg: #F7F7F5;
   --band-alt-surface: #FFFFFF;
-  --band-alt-fg: #1D1D1F;
-  --band-alt-muted: #6E6E73;
-  --band-alt-line: rgba(29, 29, 31, 0.10);
+  --band-alt-fg: #1A1A17;
+  --band-alt-muted: #66655F;
+  --band-alt-line: rgba(26, 26, 23, 0.10);
 
-  /* Dark Optical Liquid Glass */
-  --glass-bg: rgba(24, 24, 26, 0.42);
-  --glass-bg-sheet: rgba(28, 28, 30, 0.88);
-  --glass-bg-fallback: rgba(24, 24, 26, 0.96);
-  --glass-border-outer: rgba(255, 255, 255, 0.14);
-  --glass-droplet-bg: rgba(255, 255, 255, 0.14);
-  --glass-droplet-border: rgba(255, 255, 255, 0.12);
-  --glass-shadow: 0 16px 44px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.22);
+  /* Overlay-Only Warm Obsidian Glass */
+  --glass-bg: rgba(17, 17, 16, 0.62);
+  --glass-bg-sheet: rgba(25, 25, 24, 0.92);
+  --glass-bg-fallback: #191918;
+  --glass-border-outer: rgba(242, 242, 238, 0.13);
+  --glass-droplet-bg: rgba(242, 242, 238, 0.13);
+  --glass-droplet-border: rgba(242, 242, 238, 0.11);
+  --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.24);
 
-  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.2), 0 16px 40px rgba(0, 0, 0, 0.28);
-  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.3), 0 26px 56px rgba(0, 0, 0, 0.42);
+  /* Signature 1px top specular catchlight on elevated dark surfaces */
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.28), 0 16px 36px rgba(0, 0, 0, 0.30);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.36), 0 24px 52px rgba(0, 0, 0, 0.44);
 }
 
 :root {
@@ -86,10 +91,13 @@
   --max-w: 1040px;
   --wide-w: 1120px;
   --reading-w: 700px;
-  --radius-sm: 12px;
+
+  /* Concentric Radius Scale (R_inner = max(2px, R_outer - pad)) */
+  --radius-sm: 10px;
   --radius-md: 18px;
-  --radius-lg: 24px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
+
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
